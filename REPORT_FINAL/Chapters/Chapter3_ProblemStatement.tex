@@ -1,0 +1,55 @@
+\chapter{Problem Statement, Objectives and SDG Mapping}
+
+\section{Problem Statement}
+The increasing frequency, sophistication, and diversity of cyberattacks pose a critical challenge to modern digital infrastructure. Traditional intrusion detection systems rely on static, signature-based mechanisms that fail to detect novel attack patterns and lack contextual awareness. Furthermore, most systems operate entirely passively---they flag malicious traffic but require human intervention to prevent the attack, causing critical delays.
+
+There is a pressing need for a modular cybersecurity framework that not only accurately detects threats but also actively prevents them, while maintaining clear explainability. This project addresses this gap by developing \textbf{AURA (Adaptive Unified Response Agent for Intelligent Cyber Defense)}---a layered cybersecurity analysis system where a machine learning--based prediction module identifies attacks and proactively severs unauthorized connections, while an independent OSINT layer provides real-world threat context.
+
+\section{Project Objectives}
+\begin{enumerate}
+    \item To develop an AI-based Intrusion Detection and Prevention module using the CICIDS2017 dataset to classify network traffic.
+    \item To implement a Two-Tier False-Positive Mitigation System ensuring that automated blocking mechanisms do not inadvertently isolate critical internal subnets or flag edge-case benign traffic.
+    \item To engineer an OS-Agnostic Firewall Engine capable of executing proactive threat mitigation through dynamically generated native kernel-level commands.
+    \item To build an independent OSINT (Open Source Intelligence) module that harvests real-world threat data from Reddit, GitHub, and CISA KEV databases.
+    \item To develop a unified frontend dashboard integrating a native Live Network Demonstration Engine for continuous real-time packet sniffing and localized traffic visualization.
+\end{enumerate}
+
+\section{SDG Mapping and Justification}
+The United Nations Sustainable Development Goals (SDGs) provide a global framework for addressing critical challenges across environmental, social, and economic dimensions. This section maps the AURA project to relevant SDGs, demonstrating how the proposed cybersecurity framework contributes to broader developmental objectives.
+
+\subsection{SDG 9: Industry, Innovation and Infrastructure}
+\textit{Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation.}
+
+AURA directly contributes to SDG 9 by applying advanced machine learning techniques and open-source intelligence to build resilient digital infrastructure for cybersecurity. The system demonstrates innovation through its layered architecture that combines Random Forest--based intrusion detection with independent OSINT threat intelligence, representing a novel approach to modular cyber defense. By leveraging efficient ensemble learning algorithms and cross-validation methodologies, AURA fosters technological innovation in the cybersecurity domain. The modular and scalable design of the framework ensures that it can be adapted to diverse network environments, contributing to the development of resilient and sustainable digital infrastructure.
+
+\textbf{Relevant Project Objectives:}
+\begin{itemize}
+    \item Development of ML-based IDS using advanced classification algorithms
+    \item Modular and scalable layered system architecture
+    \item Integration of OSINT intelligence for enhanced threat awareness
+
+\end{itemize}
+
+\subsection{SDG 16: Peace, Justice and Strong Institutions}
+\textit{Promote peaceful and inclusive societies for sustainable development, provide access to justice for all and build effective, accountable and inclusive institutions at all levels.}
+
+Cybersecurity is fundamental to the integrity and trustworthiness of modern institutions. AURA supports SDG 16 by strengthening the ability of organizations to protect their digital assets against malicious cyber threats. The intrusion detection system identifies attacks such as DDoS, SQL injection, and brute-force attempts that can undermine institutional operations and public trust. By providing transparent, explainable analysis through its layered design---where each component's output is independently verifiable---AURA promotes accountability in cyber defense decision-making. The OSINT module further contributes by monitoring publicly known exploited vulnerabilities, enabling institutions to proactively address threats to their digital infrastructure.
+
+\textbf{Relevant Project Objectives:}
+\begin{itemize}
+    \item Explainable and transparent threat detection through layered separation
+    \item Real-world threat intelligence from CISA KEV and public vulnerability databases
+    \item Support for informed, accountable cybersecurity decision-making
+\end{itemize}
+
+\subsection{SDG 4: Quality Education}
+\textit{Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all.}
+
+AURA contributes to SDG 4 by serving as an educational platform for cybersecurity research and training. The modular, well-documented, and explainable design of the system makes it an effective pedagogical tool for understanding machine learning applications in cybersecurity, OSINT intelligence gathering, and layered system architecture. The rigorous evaluation methodology---including k-fold cross-validation and comparative model analysis---demonstrates best practices in machine learning research. Furthermore, the frontend dashboard provides an intuitive interface that enables students and researchers to explore intrusion detection concepts and threat intelligence without requiring deep technical expertise in the underlying algorithms.
+
+\textbf{Relevant Project Objectives:}
+\begin{itemize}
+    \item Rigorous ML evaluation methodology suitable for academic research
+    \item Intuitive frontend dashboard for educational exploration
+    \item Modular, explainable architecture as a pedagogical reference
+\end{itemize}

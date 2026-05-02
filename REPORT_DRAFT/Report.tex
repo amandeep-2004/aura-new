@@ -1,0 +1,197 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[left=3.5cm,top=1.5cm,right=3cm,bottom=4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{cite}
+\usepackage{framed}
+\usepackage{a4wide}
+\usepackage{float}
+\usepackage{epsfig}
+\usepackage{longtable}
+\usepackage{enumerate}
+\usepackage{afterpage}
+\usepackage{multirow}
+\usepackage{ragged2e}
+\usepackage{gensymb}
+\usepackage{amsfonts} 
+\usepackage{setspace}           
+\usepackage{float}
+\usepackage{txfonts}
+\usepackage{lipsum}
+\usepackage{blindtext}
+\usepackage{xpatch}
+\usepackage{url}
+\usepackage{leqno}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{lscape}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{array} % Required for boldface (\bf and \bfseries) tabular columns
+\usepackage[utf8]{inputenc}
+\usepackage{multicol}
+\usepackage{caption}
+\usepackage{algorithm,algpseudocode}
+\usepackage{booktabs}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% CREATE NEW ENVT FOR MULTI-PAGE ALGORITHM %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\newenvironment{breakablealgorithm}
+{% \begin{breakablealgorithm}
+	\begin{spacing}{1}
+		\refstepcounter{algorithm}% New algorithm
+		\hrule height.8pt depth0pt \kern2pt% \@fs@pre for \@fs@ruled
+		\renewcommand{\caption}[2][\relax]{% Make a new \caption
+			{\raggedright\textbf{\fname@algorithm~\thealgorithm} ##2\par}%
+			\ifx\relax##1\relax % #1 is \relax
+			\addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##2}%
+			\else % #1 is not \relax
+			\addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##1}%
+			\fi
+			\kern2pt\hrule\kern2pt
+		}
+	}{% \end{breakablealgorithm}
+		\kern2pt\hrule\relax% \@fs@post for \@fs@ruled
+	\end{spacing}
+	~~ \newline
+}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\Usefont}[1]{\fontfamily{#1}\selectfont}
+\usepackage{lscape} % for landscape tables
+
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=false,
+	linkcolor=red,
+	citecolor=red,
+	pdfborder={0 0 0},
+}
+\usepackage{url}
+
+\renewcommand{\baselinestretch}{1.7} 
+\linespread{1.5}
+
+\usepackage[intoc, english]{nomencl}
+\hyphenpenalty=5000
+\tolerance=1000
+
+\usepackage[nottoc]{tocbibind}
+\bibliographystyle{IEEEtran}
+\renewcommand{\bibname}{References}
+
+\graphicspath{{./Images/}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Meta Data
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def \title{AURA: Adaptive Unified Response Agent for Intelligent Cyber Defense} % Project title
+
+\def \dept{Computer Science and Engineering} %Department
+\def \Degree{Bachelor of Technology} %degree
+\def \branch{Computer Science and Engineering} %branch
+\def \college{Government College of Engineering Kannur} % Name of the College
+\def \collegeplace{Kannur} % Location of the College
+
+\def \hod{Dr. Rafeeque P.C} %Head of Department
+\def \hoddes{Professor and Head} %HOD designation
+
+\def \acadyear{2025 - 26} % Academic year
+\def \month{December 2025} %Month of Report submission
+\def \date{26-12-2025} %Date of signing the declaration
+
+
+\def \studentD{Abhinav Anil K} %Project batch member 1
+\def \studentDroll{KNR22CS002} % Project batch member 1 ktu id
+
+\def \studentC{Abin Raj M K} %Project batch member 2
+\def \studentCroll{KNR22CS005} % Project batch member 2 ktu id
+
+\def \studentA{Amandeep S} %Project batch member 3
+\def \studentAroll{KNR22CS007} % Project batch member 3 ktu id
+
+\def \studentB{Aswanth S} %Project batch member 4
+\def \studentBroll{KNR22CS021} % Project batch member 4 ktu id
+
+\def \studentE{Anaswara K S} %Project batch member 5
+\def \studentEroll{KNR22CS012} % Project batch member 5 ktu id
+
+\def \guide{Prof. Soubhagya V N} %Project guide
+\def \guidedes{Professor}%project guide designation
+
+% \def \guideco{Dr. Nidheesh N} %Project coguide
+% \def \guidecodes{ Professor }%project coguide designation
+
+\def \guideext{Prof. Project ext guide} %Project external organisation guide
+\def \guideextdes{Engineer/Scientist}%project external guide designation
+\def \guideextorg{External guide organization} % Project external guide organization
+
+\def \projcordinatorA{Dr. Rafeeque P.C}% Project coordinator 1 
+\def \projcordinatorAdes{Professor}% Project coordinator 1 designation
+
+% \def \projcordinatorB{Prof. Bincy Antony M} % Project coordinator 2 
+% \def \projcordinatorBdes{Assistant Professor}% Seminar coordinator 2 designation
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FrontMatter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\include{SupportMatter/coverpage}
+
+% To print name of only the project coordinator 1 in the certificate page
+\include{SupportMatter/certificate} 
+
+% To print names of both the project coordinators in the certificate page
+%\include{SupportMatter/certificate2}
+
+\include{SupportMatter/declaration}
+
+\pagenumbering{roman} 
+
+\include{SupportMatter/Abstract}
+\include{SupportMatter/Acknowledgments} 
+
+\thispagestyle{empty}
+\newpage
+
+%%**********************Table of Contents***********************
+\tableofcontents
+\listoffigures
+\listoftables
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Main Content
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cleardoublepage
+\setcounter{page}{1}
+\pagenumbering{arabic}
+
+\input{Chapters/Introduction.tex}
+\input{Chapters/LiteratureReview.tex}
+\input{Chapters/ProblemStatementAndSDG.tex}
+\input{Chapters/DesignAndMethodolgy}
+\input{Chapters/ExperimentalResults.tex}
+\input{Chapters/Conclusion.tex}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Bibliography 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+%\addcontentsline{toc}{chapter}{Bibliography}
+%\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv,reference.bib}
+%\printbibliography
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}
+

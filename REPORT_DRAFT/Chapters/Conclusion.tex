@@ -1,0 +1,54 @@
+\chapter{Conclusions and Future Scope}
+
+\section{Conclusion}
+AURA successfully demonstrates that effective cybersecurity analysis can be achieved through a modular, layered architecture that prioritizes explainability and separation of concerns over opaque score fusion or black-box decision logic. The system integrates two independent analytical layers—a machine learning--based Intrusion Detection System and an OSINT-based threat intelligence module—presenting their outputs side-by-side on a unified frontend dashboard without mathematical interdependence.
+
+The IDS layer, powered by \textbf{LightGBM} as the primary classifier alongside Random Forest, XGBoost, and Logistic Regression as comparative baselines, was trained and validated on the CICIDS2017 benchmark dataset. Through rigorous evaluation using a 90--10 train-test split with \textbf{5-fold cross-validation}, the system demonstrated strong detection accuracy across multiple attack categories while maintaining interpretability through feature importance analysis. The comparative evaluation across four classifiers confirmed that gradient boosting methods—particularly LightGBM—offer an excellent balance of accuracy, speed, and interpretability for tabular network flow data.
+
+The OSINT layer independently harvests real-world threat intelligence from Reddit, GitHub, and the CISA KEV catalog, providing CVE extraction, IOC parsing, and threat correlation as contextual enrichment. By maintaining strict independence from the IDS layer, the system ensures that detection decisions are not influenced by external signals, preserving full transparency and traceability in the analytical pipeline.
+
+The frontend dashboard effectively unifies both layers, enabling security analysts to correlate machine learning predictions with external threat context for informed decision-making. The modular design ensures that each component can be independently evaluated, improved, and extended without affecting the other.
+
+Overall, AURA contributes a scalable, explainable, and academically rigorous cybersecurity analysis framework that validates the effectiveness of layered architecture design for intrusion detection and threat intelligence integration.
+
+
+\section{Future Scope}
+
+Several promising avenues exist to enhance AURA's capabilities, scalability, and deployment maturity:
+
+\begin{itemize}
+    \item \textbf{Score Fusion and Decision Engine:}
+    A future iteration could explore the integration of a weighted threat scoring mechanism that combines IDS confidence scores with OSINT severity ratings to produce a unified threat score. Such fusion logic would need to be carefully designed to maintain interpretability while enabling automated threat prioritization.
+
+    \item \textbf{Real-Time Live Traffic Analysis:}
+    The current implementation evaluates offline dataset samples. Extending AURA to process live network traffic in real-time—through packet capture and flow-based feature extraction—would significantly enhance its operational utility in production environments.
+
+    \item \textbf{LLM-Assisted Reporting:}
+    Integrating Large Language Models (LLMs) to automatically generate human-readable incident reports from raw log data. This would bridge the gap between the system's technical feature importance outputs and the high-level summaries required by non-technical stakeholders.
+
+    \item \textbf{Expansion of OSINT Data Sources:}
+    Incorporating additional intelligence feeds such as Twitter/X, threat forums, and dark web crawlers can enrich contextual analysis, improve early threat detection, and strengthen predictive capabilities.
+
+    \item \textbf{Adaptive Deception Layer:}
+    Implementing an adaptive honeypot system that dynamically configures its credentials and vulnerabilities based on OSINT intelligence to attract and trap emerging threat actors. This would add a proactive defense dimension to the current detection-focused framework.
+
+    \item \textbf{Enhanced Explainable AI (XAI) Modules:}
+    Integrating interpretability layers such as SHAP (SHapley Additive exPlanations) or LIME (Local Interpretable Model-agnostic Explanations) will provide granular insights into individual prediction decisions, further enhancing analyst trust and understanding.
+
+    \item \textbf{Real-time Behavioral Analytics:}
+    Extending AURA with User and Entity Behavior Analytics (UEBA) will enable the identification of insider threats and subtle anomalies that traditional IDS models may overlook.
+
+    \item \textbf{Federated and Privacy-preserving Learning:}
+    Deploying AURA in federated architectures will allow collaborative training across multiple organizations without sharing sensitive data, improving generalization while maintaining privacy.
+
+    \item \textbf{Integration with SOC and SIEM Platforms:}
+    Linking AURA's intelligence and detection modules with existing Security Information and Event Management (SIEM) tools will streamline operations and enhance automated incident handling in enterprise environments.
+
+    \item \textbf{Deep Learning Model Exploration:}
+    Investigating deep learning architectures such as CNN-LSTM hybrids or Transformer-based models for intrusion detection, comparing their performance against the current gradient boosting approach to assess whether the accuracy-interpretability tradeoff is justified.
+
+    \item \textbf{Collaborative Threat Intelligence Sharing:}
+    AURA can evolve into a distributed ecosystem where multiple deployed agents share anonymized threat intelligence using standards like STIX and TAXII, promoting global situational awareness and accelerating early detection of widespread attack campaigns.
+\end{itemize}
+
+The realization of these future enhancements will enable AURA to evolve beyond a research prototype into a comprehensive, enterprise-grade cyber defense platform, extending its current layered analysis foundation with advanced detection, intelligence, and response capabilities.

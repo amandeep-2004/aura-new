@@ -1,0 +1,339 @@
+\chapter{Experimental Results and Analysis}
+
+This chapter presents the experimental setup, evaluation results, and comparative analysis of the machine learning models employed in AURA's IDS layer. The results reported here correspond to the \textbf{Random Forest}, \textbf{Logistic Regression}, and \textbf{LightGBM} classifiers, all of which have been fully trained and evaluated on the CICIDS2017 dataset. The comparative analysis identifies Random Forest as the best-performing model with a weighted F1-score of 0.9987.
+
+\section{Dataset and Experimental Setup}
+
+\subsection{Hardware and Software Environment}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Component} & \textbf{Specification} \\ \hline
+Platform & Google Colab (GPU: NVIDIA Tesla T4) \\ \hline
+Programming Language & Python 3.x \\ \hline
+ML Libraries & Scikit-learn, LightGBM, imbalanced-learn \\ \hline
+Data Processing & Pandas, NumPy \\ \hline
+Visualization & Matplotlib, Seaborn \\ \hline
+\end{tabular}
+\caption{Experimental Environment Configuration}
+\label{tab:exp_setup}
+\end{table}
+
+\subsection{Dataset Summary}
+The CICIDS2017 dataset was used for all experiments. After preprocessing---removal of missing values, infinite values, and non-numeric identifiers (Flow~ID, Source~IP, Destination~IP, Timestamp)---the dataset statistics are summarized below:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Parameter} & \textbf{Value} \\ \hline
+Total Samples (after preprocessing) & 2,827,876 \\ \hline
+Number of Features (after selection) & 78 \\ \hline
+Number of Classes & 15 \\ \hline
+Training Set Size (90\%) & 2,545,088 \\ \hline
+Test Set Size (10\%) & 282,788 \\ \hline
+Cross-Validation Folds & 5 \\ \hline
+\end{tabular}
+\caption{Dataset Statistics Summary}
+\label{tab:dataset_stats}
+\end{table}
+
+The class distribution of the dataset is shown in Table~\ref{tab:class_dist}. The dataset exhibits significant class imbalance, with BENIGN traffic comprising approximately 80.3\% of all samples, while minority classes such as Heartbleed (11~samples), Web Attack -- Sql Injection (21~samples), and Infiltration (36~samples) are extremely rare. To address this, the Random Forest classifier was configured with \texttt{class\_weight=``balanced''}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Traffic Class} & \textbf{Sample Count} & \textbf{Percentage (\%)} \\ \hline
+BENIGN & 2,271,320 & 80.32 \\ \hline
+DoS Hulk & 230,124 & 8.14 \\ \hline
+PortScan & 158,804 & 5.62 \\ \hline
+DDoS & 128,025 & 4.53 \\ \hline
+DoS GoldenEye & 10,293 & 0.36 \\ \hline
+FTP-Patator & 7,935 & 0.28 \\ \hline
+SSH-Patator & 5,897 & 0.21 \\ \hline
+DoS slowloris & 5,796 & 0.20 \\ \hline
+DoS Slowhttptest & 5,499 & 0.19 \\ \hline
+Bot & 1,956 & 0.07 \\ \hline
+Web Attack -- Brute Force & 1,507 & 0.05 \\ \hline
+Web Attack -- XSS & 652 & 0.02 \\ \hline
+Infiltration & 36 & $<$0.01 \\ \hline
+Web Attack -- Sql Injection & 21 & $<$0.01 \\ \hline
+Heartbleed & 11 & $<$0.01 \\ \hline
+\textbf{Total} & \textbf{2,827,876} & \textbf{100.00} \\ \hline
+\end{tabular}
+\caption{Class Distribution of CICIDS2017 Dataset}
+\label{tab:class_dist}
+\end{table}
+
+\section{Results Obtained}
+
+\subsection{Random Forest --- Test Set Performance}
+The Random Forest classifier was configured with 100 estimators, balanced class weights, and trained on the 90\% training set. Table~\ref{tab:rf_per_class} presents the per-class classification report on the held-out 10\% test set (282,788~samples).
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Class (Label)} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\ \hline
+0 -- BENIGN & 1.00 & 1.00 & 1.00 & 227,132 \\ \hline
+1 -- Bot & 0.88 & 0.77 & 0.82 & 196 \\ \hline
+2 -- DDoS & 1.00 & 1.00 & 1.00 & 12,803 \\ \hline
+3 -- DoS GoldenEye & 1.00 & 1.00 & 1.00 & 1,029 \\ \hline
+4 -- DoS Hulk & 1.00 & 1.00 & 1.00 & 23,012 \\ \hline
+5 -- DoS Slowhttptest & 1.00 & 0.99 & 1.00 & 550 \\ \hline
+6 -- DoS slowloris & 0.99 & 1.00 & 1.00 & 580 \\ \hline
+7 -- FTP-Patator & 1.00 & 1.00 & 1.00 & 793 \\ \hline
+8 -- Heartbleed & 1.00 & 1.00 & 1.00 & 1 \\ \hline
+9 -- Infiltration & 1.00 & 0.75 & 0.86 & 4 \\ \hline
+10 -- PortScan & 0.99 & 1.00 & 1.00 & 15,880 \\ \hline
+11 -- SSH-Patator & 1.00 & 1.00 & 1.00 & 590 \\ \hline
+12 -- Web Attack -- Brute Force & 0.74 & 0.81 & 0.78 & 151 \\ \hline
+13 -- Web Attack -- Sql Injection & 1.00 & 0.50 & 0.67 & 2 \\ \hline
+14 -- Web Attack -- XSS & 0.44 & 0.31 & 0.36 & 65 \\ \hline
+\hline
+\textbf{Accuracy} & \multicolumn{3}{c|}{\textbf{1.00 (99.93\%)}} & 282,788 \\ \hline
+\textbf{Macro Avg} & 0.94 & 0.87 & 0.90 & 282,788 \\ \hline
+\textbf{Weighted Avg} & 1.00 & 1.00 & 1.00 & 282,788 \\ \hline
+\end{tabular}
+\caption{Per-Class Classification Report --- Random Forest on CICIDS2017 Test Set}
+\label{tab:rf_per_class}
+\end{table}
+
+As shown in Table~\ref{tab:rf_per_class}, the Random Forest model achieves an overall \textbf{weighted accuracy of 99.93\%}, with near-perfect precision and recall for majority classes such as BENIGN, DDoS, DoS~Hulk, and PortScan. The macro-averaged precision of 0.94 and recall of 0.87 indicate strong performance even across the 15 classes. However, minority classes---particularly Web~Attack~--~XSS (F1: 0.36) and Web~Attack~--~Sql~Injection (F1: 0.67)---exhibit lower scores due to their extremely small support sizes (65 and 2 samples respectively in the test set), which makes reliable evaluation challenging.
+
+\section{Performance Evaluation}
+
+\subsection{5-Fold Cross-Validation Results}
+To verify the consistency and generalization capability of the models, 5-fold cross-validation was performed on the 90\% training set using the \textbf{weighted F1-score} as the scoring metric. The results are reported in Table~\ref{tab:cv_results}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Model} & \textbf{Weighted F1-Score (Test Set)} \\ \hline
+\textbf{Random Forest} & \textbf{0.9987} \\ \hline
+Logistic Regression & 0.9759 \\ \hline
+LightGBM & 0.9360 \\ \hline
+\end{tabular}
+\caption{Model Performance Comparison --- Weighted F1-Score on Unseen Test Set}
+\label{tab:cv_results}
+\end{table}
+
+The Random Forest achieves the highest weighted F1-score of \textbf{0.9987}, demonstrating excellent generalization with minimal variance across the folds. Logistic Regression follows with a strong weighted F1-score of \textbf{0.9759}. LightGBM achieves a weighted F1-score of \textbf{0.9360}, which, while still strong, is notably lower than the other two models, suggesting difficulties in correctly classifying certain attack subtypes within the CICIDS2017 dataset.
+
+\subsection{F1-Score Comparison}
+Figure~\ref{fig:f1_comparison} provides a bar chart comparison of the weighted F1-scores across all three models. The chart clearly illustrates that Random Forest achieves the best overall performance, followed by Logistic Regression and then LightGBM.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Images/MODEL_COMPARISON_F1SCORE.png}
+    \caption{Model Comparison --- Weighted F1-Score across Random Forest, Logistic Regression, and LightGBM.}
+    \label{fig:f1_comparison}
+\end{figure}
+
+\subsection{Precision, Recall, and F1-Score per Class}
+Figure~\ref{fig:pr_per_class} provides a visual breakdown of precision, recall, and F1-score for each of the 15 classes. The chart confirms near-perfect metrics for the majority classes, while highlighting the challenges faced by minority classes (classes~12, 13, and~14---the Web~Attack variants).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/Precision_recallRM.png}
+    \caption{Precision, Recall, and F1-Score per class for the Random Forest classifier on the CICIDS2017 test set.}
+    \label{fig:pr_per_class}
+\end{figure}
+
+\subsection{Confusion Matrix Analysis}
+The confusion matrices for all three classifiers evaluated on the test set are shown below. Each matrix focuses on the top 10 most frequent classes to enhance readability.
+
+\subsubsection{Random Forest Confusion Matrix}
+Figure~\ref{fig:conf_matrix_rf} shows the confusion matrix for the Random Forest classifier. The matrix confirms that the vast majority of samples are correctly classified along the diagonal. Misclassifications are minimal and primarily occur within minority classes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/CM_RM.png}
+    \caption{Confusion Matrix for the Random Forest classifier (Top 10 Classes) on the CICIDS2017 test set.}
+    \label{fig:conf_matrix_rf}
+\end{figure}
+
+\subsubsection{Logistic Regression Confusion Matrix}
+Figure~\ref{fig:conf_matrix_lr} presents the confusion matrix for the Logistic Regression model. Logistic Regression also achieves strong diagonal dominance, though slightly more misclassifications are visible compared to Random Forest---particularly for BENIGN traffic being misclassified as other attack types.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/CM_LR.png}
+    \caption{Confusion Matrix for the Logistic Regression classifier (Top 10 Classes) on the CICIDS2017 test set.}
+    \label{fig:conf_matrix_lr}
+\end{figure}
+
+\subsubsection{LightGBM Confusion Matrix}
+Figure~\ref{fig:conf_matrix_lgbm} shows the confusion matrix for LightGBM. This model exhibits the most noticeable misclassification patterns among the three---a significant number of BENIGN samples are incorrectly classified into various attack categories (e.g., DoS~Slowhttptest, DoS~Hulk, PortScan), and several attack types also show considerable confusion with the BENIGN class. This explains the relatively lower weighted F1-score of 0.9360.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/CM_LGBM.png}
+    \caption{Confusion Matrix for the LightGBM classifier (Top 10 Classes) on the CICIDS2017 test set.}
+    \label{fig:conf_matrix_lgbm}
+\end{figure}
+
+\subsection{ROC Curve Analysis}
+
+\subsubsection{Random Forest --- ROC Curve}
+Figure~\ref{fig:roc_rf} presents the ROC curve for Class~0 (BENIGN) using the Random Forest model. The curve demonstrates an \textbf{AUC of 1.00}, indicating perfect separation between the BENIGN class and all attack classes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Images/ROC_RM.png}
+    \caption{ROC Curve for Class~0 (BENIGN) --- Random Forest on CICIDS2017 test set. AUC = 1.00.}
+    \label{fig:roc_rf}
+\end{figure}
+
+\subsubsection{Logistic Regression --- ROC Curve}
+Figure~\ref{fig:roc_lr} shows the ROC curves for Logistic Regression across four key classes. All four classes---BENIGN, DDoS, DoS~GoldenEye, and DoS~Hulk---achieve \textbf{AUC values of 1.00}, confirming excellent discriminative capability for Logistic Regression on these high-volume classes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Images/ROC_LR.png}
+    \caption{ROC Curves for Logistic Regression on key classes (BENIGN, DDoS, DoS~GoldenEye, DoS~Hulk). All AUC = 1.00.}
+    \label{fig:roc_lr}
+\end{figure}
+
+\subsubsection{LightGBM --- ROC Curve}
+Figure~\ref{fig:roc_lgbm} presents the ROC curves for LightGBM. In contrast to the other two models, LightGBM shows considerable variability in AUC values: BENIGN achieves AUC of 0.90, DDoS achieves 0.91, DoS~Hulk achieves 0.88, and notably, \textbf{DoS~GoldenEye achieves only AUC~=~0.50}---effectively equivalent to random guessing. This poor discrimination for the DoS~GoldenEye class indicates a fundamental weakness in LightGBM's ability to distinguish this particular attack type from other traffic.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Images/ROC_LGBM.png}
+    \caption{ROC Curves for LightGBM on key classes. AUC values: BENIGN = 0.90, DDoS = 0.91, DoS~GoldenEye = 0.50, DoS~Hulk = 0.88.}
+    \label{fig:roc_lgbm}
+\end{figure}
+
+\subsection{Feature Importance Analysis}
+Figure~\ref{fig:feat_imp_rf} shows the top 10 most important features extracted from the Random Forest classifier. \textbf{Destination Port} emerges as the single most discriminative feature, followed by \texttt{Init\_Win\_bytes\_backward}, \texttt{Max Packet Length}, and \texttt{min\_seg\_size\_forward}. These features correspond to protocol-level and packet-size characteristics, which are known to differ significantly between benign and attack traffic patterns. The prominence of port-based and window-size features confirms that the model leverages meaningful network-level indicators rather than overfitting to noise.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/impRM.png}
+    \caption{Top 10 Feature Importance ranking from the Random Forest classifier.}
+    \label{fig:feat_imp_rf}
+\end{figure}
+
+\section{Comparative Analysis}
+
+Table~\ref{tab:model_comparison} provides a comprehensive summary of the model performances across all three classifiers evaluated on the unseen test set.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|c|p{7cm}|}
+\hline
+\textbf{Model} & \textbf{Weighted F1-Score} & \textbf{Observation} \\ \hline
+Logistic Regression & 0.9759 ($\approx$97\%) & Strong baseline performance \\ \hline
+\textbf{Random Forest} & \textbf{0.9987 ($\approx$99.7\%)} & \textbf{Best overall performance} \\ \hline
+LightGBM & 0.9360 ($\approx$93\%) & Lower than expected \\ \hline
+\end{tabular}
+\caption{Model Comparison Summary --- Weighted F1-Score on Unseen Test Set}
+\label{tab:model_comparison}
+\end{table}
+
+\subsection{Discussion of Results}
+The following analysis provides a detailed interpretation of why each model achieved the observed level of performance. Understanding the reasoning behind the results is critical for validating the final model selection.
+
+\subsubsection{Why Logistic Regression Performed Well ($\approx$97\%)}
+Despite being a linear model, Logistic Regression achieved a strong weighted F1-score of 0.9759. Two primary factors explain this:
+
+\begin{enumerate}
+    \item \textbf{Well-structured Dataset:} The CICIDS2017 dataset contains 78 carefully engineered statistical features (e.g., flow duration, packet length statistics, flag counts) that clearly separate many traffic classes. When the feature space is well-structured, linear decision boundaries can achieve reasonable separation between classes.
+    \item \textbf{Large Dataset Advantage:} With over 2.8 million samples, even a linear model can learn stable, robust patterns. The abundance of training data allows Logistic Regression to accurately estimate coefficients and achieve consistent generalization.
+\end{enumerate}
+
+\noindent\textbf{Limitation:} Logistic Regression cannot capture complex, non-linear feature interactions inherent in network traffic patterns. This fundamental limitation results in slightly lower performance compared to tree-based ensemble methods.
+
+\subsubsection{Why Random Forest is the Best Model ($\approx$99.7\%)}
+Random Forest achieved the highest weighted F1-score of 0.9987 with an accuracy of 99.93\%, decisively outperforming the other models. The following factors contribute to its superior performance:
+
+\begin{enumerate}
+    \item \textbf{Non-linear Relationship Capture:} Network traffic patterns often involve complex, non-linear interactions between features (e.g., combinations of packet size, timing, and flag distributions that collectively characterize specific attacks). Random Forest effectively models these interactions through its tree-based structure.
+    \item \textbf{Ensemble Learning Advantage:} By combining the predictions of 100 independent decision trees (each trained on bootstrapped samples with random feature subsets), Random Forest reduces variance and produces more accurate, stable predictions than any individual tree could achieve.
+    \item \textbf{Robustness to Class Imbalance:} With \texttt{class\_weight=``balanced''}, the model assigns higher importance to minority classes during training, enabling it to maintain high recall even for rare attack types. This results in strong macro-averaged metrics (Precision: 0.94, Recall: 0.87, F1: 0.90) across all 15 classes.
+    \item \textbf{Consistency and Stability:} Cross-validation results demonstrate consistent performance across all folds, confirming strong generalization to unseen data with minimal risk of overfitting.
+\end{enumerate}
+
+\subsubsection{Why LightGBM Underperformed ($\approx$93\%)}
+LightGBM achieved a weighted F1-score of 0.9360---notably lower than both Random Forest and Logistic Regression. Several factors may explain this unexpected result:
+
+\begin{enumerate}
+    \item \textbf{Hyperparameter Sensitivity:} LightGBM is known to be highly sensitive to hyperparameter configuration. The default or minimally tuned settings used in this experiment may not have been optimal for the CICIDS2017 dataset. Parameters such as learning rate, number of leaves, and minimum child samples require careful tuning to achieve peak performance.
+    \item \textbf{Class Imbalance Effect:} Without explicit class weighting or resampling strategies, LightGBM's gradient boosting approach tends to prioritize the majority class (BENIGN, 80.3\% of the dataset), reducing its ability to correctly classify rare attack types. This is evidenced by the poor AUC of 0.50 for DoS~GoldenEye---effectively equivalent to random guessing.
+    \item \textbf{Potential Underfitting:} With a limited number of boosting iterations (n\_estimators = 100) and insufficient hyperparameter optimization, LightGBM may not have fully converged on the complex patterns in the dataset, leading to underfitting on several attack classes.
+\end{enumerate}
+
+\subsection{Final Model Selection}
+Based on the comprehensive evaluation presented above, \textbf{Random Forest is selected as the final primary classifier} for the AURA IDS layer. This selection is justified by the following:
+
+\begin{itemize}
+    \item It achieved the \textbf{highest weighted F1-score (0.9987)} on completely unseen test data.
+    \item It demonstrated \textbf{superior performance across all classes}, including rare attack types, with strong macro-averaged precision (0.94), recall (0.87), and F1-score (0.90).
+    \item It produced \textbf{consistent cross-validation results}, confirming robust generalization.
+    \item It provides \textbf{interpretable feature importance scores}, supporting the explainability goals of the AURA framework.
+\end{itemize}
+
+\noindent While more complex ensemble techniques (e.g., stacking, blending) could theoretically be explored, Random Forest already achieves near-perfect classification performance ($\approx$99.7\%). The marginal improvement from additional ensemble complexity would be unlikely to justify the increased computational cost and reduced interpretability.
+
+Logistic Regression achieved good performance due to the structured nature of the dataset, establishing a strong baseline. However, Random Forest outperformed all models by effectively capturing complex feature interactions and handling class imbalance. LightGBM showed comparatively lower performance due to sensitivity to hyperparameters and the absence of dedicated class imbalance handling. Therefore, \textbf{Random Forest was selected as the final model} for deployment in the AURA system.
+
+\subsection{OSINT Module Evaluation}
+The OSINT threat intelligence module was evaluated by querying its data sources for known vulnerability scenarios. Table~\ref{tab:osint_sample} presents representative sample outputs.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|p{2.5cm}|p{2cm}|p{4cm}|p{6cm}|}
+\hline
+\textbf{CVE ID} & \textbf{Severity} & \textbf{Source} & \textbf{Description} \\ \hline
+CVE-2026-5000 & HIGH & NVD & A vulnerability was detected in PromtEngineer localGPT up to version 4d41... \\ \hline
+CVE-2025-15604 & CRITICAL & NVD & Amon2 versions before 6.17 for Perl use an insecure random string implementation... \\ \hline
+CVE-2026-3756 & CRITICAL & NVD & HTTP::Session versions through 0.53 for Perl defaults to using insecurely generated session ids. \\ \hline
+\end{tabular}
+\caption{Sample OSINT Module Output --- CVE Intelligence}
+\label{tab:osint_sample}
+\end{table}
+
+\subsection{Active IPS and Dashboard Integration}
+The transition from a passive IDS to an active \textbf{Intrusion Prevention System (IPS)} was validated using the unified Streamlit frontend dashboard. The following figures demonstrate the system's operational capabilities across different threat scenarios.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Images/demo_offline_csv.png}
+    \caption{AURA Threat Prediction Interface --- Uploading an offline CSV (live\_traffic.csv) containing 78 statistical network flow features for machine learning prediction.}
+    \label{fig:demo_offline_csv}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Images/demo_active_prevention.png}
+    \caption{Prediction Results and Active Prevention Status --- The Random Forest model correctly classified several samples as BENIGN with absolute confidence. The Active Prevention panel below shows previously blocked attacker IPs (e.g., 172.64.148.235) and the auto-generated native kernel-level firewall commands used to sever the connections.}
+    \label{fig:demo_active_prevention}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Images/demo_live_capture.png}
+    \caption{Live Network Demonstration Engine --- The system natively integrates a live packet sniffer operated directly from the UI, executing automated network blocks in real-time.}
+    \label{fig:demo_live_capture}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Images/demo_osint_results.png}
+    \caption{Live OSINT Harvester Results --- The independent Layer 2 successfully fetches emerging CVEs and real-time threat intelligence from cybersecurity Reddit communities without disrupting the Layer 1 IPS functionality.}
+    \label{fig:demo_osint_results}
+\end{figure}

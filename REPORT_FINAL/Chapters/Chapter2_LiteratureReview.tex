@@ -1,0 +1,85 @@
+\chapter{Literature Review}
+
+The exponential growth of cyberattacks targeting interconnected infrastructures, IoT ecosystems, and enterprise networks has rendered traditional static defense models inadequate. Conventional intrusion detection systems (IDS) rely heavily on predefined signatures and rule-based models, which fail to adapt to novel or evolving threats. In contrast, Artificial Intelligence (AI) and Machine Learning (ML) have ushered in a new paradigm of intelligent, adaptive, and context-aware cyber defense systems capable of autonomous detection, reasoning, and response.
+
+This chapter provides an extensive review of contemporary research that underpins the design philosophy of AURA (Adaptive Unified Response Agent)---a layered AI-driven cyber defense system combining machine learning--based intrusion detection with independent OSINT threat intelligence.
+
+\section{Summary of Existing Works}
+
+\subsection{Adaptive Threat Intelligence Systems for Real-Time Detection and Mitigation~\cite{masunda2025}}
+Masunda (2025) proposed an advanced Adaptive Threat Intelligence System designed to counter sophisticated and polymorphic cyberattacks in large-scale enterprise networks. The framework integrates multiple data streams, including host-based telemetry, packet-level data, and open-source threat feeds, into a unified analytics engine powered by deep learning models. By leveraging a hybrid CNN--RNN architecture, the system captures both spatial and temporal features of network activities, thereby improving anomaly detection precision and contextual event correlation.
+
+The system employs a Threat Fusion Engine that dynamically aggregates live OSINT data, intrusion alerts, and system logs to produce actionable intelligence, enabling near real-time mitigation. Experimental validation across enterprise datasets revealed a marked improvement in detection accuracy and a reduction in false-positive rates. However, the research also highlights scalability and interoperability challenges when deployed across hybrid cloud environments.
+
+AURA draws on these concepts by incorporating OSINT-based intelligence alongside IDS analysis, though it differs by maintaining strict independence between the two layers rather than fusing their outputs.
+
+\subsection{Deep Reinforcement Learning for Self-Evolving Defense~\cite{cao2024}}
+Cao et al. (2024) presented a groundbreaking defense strategy leveraging Deep Reinforcement Learning (DRL) within a Moving Target Defense (MTD) paradigm to proactively counter previously unseen or zero-day cyberattacks. The proposed model uses an actor--critic framework to dynamically modify network configurations---such as IP randomization, service migration, and port shifting---to confuse and exhaust adversarial reconnaissance.
+
+The DRL agent continuously learns optimal defense strategies by interacting with simulated attack environments, adjusting its policy in real time based on reward feedback derived from network security metrics. Results demonstrated up to a 95\% success rate in neutralizing advanced persistent threats (APTs) and significantly delayed attacker intrusion timelines. However, the study identified challenges in balancing the trade-off between defense agility and network stability. AURA acknowledges the value of adaptive defense strategies and identifies reinforcement learning--based response automation as a promising direction for future enhancement.
+
+\subsection{Enhanced AI-Based Intrusion Detection using GANs~\cite{park2023}}
+Park et al. (2023) introduced an AI-based Intrusion Detection System (IDS) enhanced through Generative Adversarial Networks (GANs) to address issues of dataset imbalance and low detection generalization. The model comprises two components: a generator that synthesizes realistic attack traffic to augment training data, and a discriminator (based on a CNN) that classifies benign versus malicious traffic. The model achieved an impressive 98.6\% detection accuracy and 97.9\% recall on benchmark datasets such as NSL-KDD and CICIDS2017, outperforming standard ML baselines.
+
+While GAN-based augmentation increased robustness, training instability and lack of explainability remained challenges. AURA addresses the class imbalance problem through careful preprocessing and stratified sampling during cross-validation, while prioritizing model interpretability through gradient boosting methods.
+
+\subsection{PURE: OSINT-Based Threat Intelligence Generation~\cite{azevedo2019}}
+Azevedo et al. (2019) developed PURE (Processing Unstructured Reports for Enrichment), an OSINT-based framework that enhances cyber threat intelligence (CTI) quality through clustering and correlation of unstructured online data. The model aggregates large-scale open sources---including security blogs, news, vulnerability repositories, and social media feeds---to extract indicators of compromise (IoCs) using natural language processing (NLP). The framework significantly improved the accuracy of CTI pipelines by filtering out noisy or irrelevant data. However, reliance on human curation and limited automation constrained scalability.
+
+AURA's OSINT threat intelligence layer draws directly on the principles established by PURE, implementing automated harvesting from Reddit, GitHub, and CISA KEV to provide real-world threat context as an independent enrichment layer.
+
+\subsection{META: Unified Multimodal Dataset for Network Intrusion Detection~\cite{wali2024}}
+Wali et al. (2024) introduced the META dataset, a unified and multimodal intrusion detection dataset combining traffic flow, payload, and contextual metadata from multiple sources. The dataset supports advanced architectures such as Graph Neural Networks (GNNs) and Transformers for cross-domain threat correlation. The study demonstrated improved detection generalization and robustness compared to single-source datasets. AURA utilizes the CICIDS2017 dataset---a widely recognized benchmark for intrusion detection research---for training and evaluating its IDS layer.
+
+\subsection{AI-IDS: Deep Learning for Real-Time Intrusion Detection~\cite{kim2020}}
+Kim et al. (2020) proposed AI-IDS, a real-time intrusion detection system employing a hybrid CNN--LSTM architecture. The CNN layers extract spatial features from network traffic, while LSTM layers capture sequential dependencies across time. The model achieved 99\% detection accuracy and a 0.02 false positive rate. However, the authors noted that model retraining was necessary to accommodate new attack patterns, increasing computational overhead. While AI-IDS demonstrates the potential of deep learning for IDS, AURA prioritizes gradient boosting classifiers (LightGBM) that offer comparable accuracy with significantly lower computational costs and higher interpretability.
+
+\subsection{Real-Time Threat Intelligence and Adaptive Defense Mechanisms~\cite{aminu2024}}
+Aminu et al. (2024) developed an AI-driven adaptive defense system that integrates machine learning-based anomaly detection with live threat intelligence feeds. By employing feature correlation and ensemble classifiers, the system effectively identified multi-vector attacks across dynamic network conditions. Limitations in cross-domain interoperability and dependency on feed update frequency affected responsiveness. AURA addresses the challenge of integrating internal detection with external intelligence by presenting both outputs side-by-side through a unified dashboard, while maintaining their analytical independence.
+
+\subsection{Adaptive Honeypots and Dynamic Cyber Deception~\cite{iyer2021}}
+Iyer (2021) explored Adaptive Honeypots as an evolution of traditional deception technologies. These honeypots dynamically adjust their services, responses, and simulated vulnerabilities in real time based on attacker interactions. The study demonstrated higher attacker engagement and lower detection rates by adversaries. While AURA's current implementation focuses on detection and intelligence layers, adaptive deception technologies represent a promising avenue for future extension.
+
+\subsection{Interplay of Digital Twins and Cyber Deception~\cite{heluany2024}}
+Heluany et al. (2024) examined the convergence of Digital Twin (DT) technology and cyber deception for enhancing system resilience. Through case studies in industrial control systems, the approach improved defense readiness and reduced mean-time-to-detection (MTTD) by over 40\%. AURA's layered architecture provides a foundation upon which such simulation-based approaches could be integrated in future iterations.
+
+\section{Research Gaps Identified}
+
+From the reviewed literature, the following research gaps and design insights are identified that directly inform the architecture of AURA:
+
+\begin{enumerate}
+    \item \textbf{Lack of Modular Layer Separation:} Most existing systems tightly couple detection, intelligence, and response components, making independent evaluation and maintenance difficult. Systems that fuse scores from multiple sources reduce interpretability and introduce error propagation.
+
+    \item \textbf{Over-reliance on Complex Deep Learning:} While deep learning models (CNN-LSTM, GANs) achieve high accuracy, they introduce high computational overhead and lack explainability. Gradient boosting methods (LightGBM, XGBoost) offer comparable performance with better interpretability on tabular network data.
+
+    \item \textbf{Limited OSINT Integration:} Few systems incorporate independent OSINT enrichment layers. Most either ignore external intelligence or fuse it with detection scores, reducing transparency.
+
+    \item \textbf{Insufficient Validation Rigor:} Many studies report accuracy on a single train-test split without cross-validation, which does not adequately demonstrate model generalization.
+
+    \item \textbf{Absence of Explainability:} The trend toward ``black-box'' models in cybersecurity reduces analyst trust and complicates forensic analysis. Transparent, interpretable systems are increasingly recognized as critical requirements.
+
+    \item \textbf{Limited Encrypted Traffic Analysis:} Traditional IDS approaches struggle with encrypted traffic, and few systems incorporate techniques to address this challenge without requiring full payload decryption.
+\end{enumerate}
+
+AURA addresses these gaps through its layered architecture, efficient ML models with cross-validation, independent OSINT enrichment, and transparent dashboard presentation.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{|p{2.5cm}|p{5cm}|p{3.5cm}|p{4cm}|}
+\hline
+\textbf{Study} & \textbf{Core Contribution} & \textbf{Technology/Model} & \textbf{Relevance to AURA} \\ \hline
+Masunda (2025) & Adaptive threat intelligence for enterprise networks & CNN-RNN Hybrid & OSINT integration and contextual analysis \\ \hline
+Cao et al. (2024) & DRL-based moving target defense & Actor-Critic DRL & Future scope: autonomous adaptive defense \\ \hline
+Park et al. (2023) & GAN-based IDS for data imbalance & GAN + CNN & Addressing class imbalance in IDS training \\ \hline
+Azevedo et al. (2019) & OSINT clustering for threat intelligence & Unsupervised Learning & Foundation for OSINT harvester design \\ \hline
+Wali et al. (2024) & Unified multimodal dataset (META) & Flow + Payload + Context Fusion & Benchmark dataset evaluation methodology \\ \hline
+Kim et al. (2020) & Deep learning for real-time IDS & CNN + LSTM & Baseline comparison for ML model selection \\ \hline
+Aminu et al. (2024) & Adaptive defense with live threat intel & DNN + Correlation Analysis & Intelligence-driven threat enrichment \\ \hline
+Iyer (2021) & Dynamic adaptive honeypots & Contextual Deception Model & Future scope: deception-based defense \\ \hline
+Heluany et al. (2024) & Digital twins in cyber deception & Simulation + ML & Future scope: simulation-based testing \\ \hline
+\end{tabular}
+\caption{Summary of Reviewed Literature and Relevance to AURA Framework}
+\label{tab:aura_litreview}
+\end{table}

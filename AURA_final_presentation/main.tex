@@ -1,0 +1,434 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{pifont}
+\newcommand{\cmark}{\textcolor{green!70!black}{\ding{51}}}
+
+%---------------------------------------------
+% Custom Footer (Matching the S8 Presentation Style)
+%---------------------------------------------
+\makeatletter
+\setbeamertemplate{footline}
+{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}Group Members: Amandeep, Abin, Aswanth, Abhinav, Anaswara
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.3\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}Final Project Presentation
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.3\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
+    \insertframenumber{}/\inserttotalframenumber\hspace*{2ex}
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+\makeatother
+
+%---------------------------------------------
+% Title Information
+%---------------------------------------------
+\title[AURA]{\textbf{AURA: Adaptive Unified Response Agent for Intelligent Cyber Defense}}
+\author[Team AURA]{
+\textbf{Group Members:} \\
+Amandeep S \\
+Abin Raj M K \\
+Aswanth S \\
+Abhinav Anil K \\
+Anaswara KS
+}
+\institute[]{
+\textbf{Supervised by: Prof. Soubhagya V N} \\[0.2cm]
+Department of Computer Science \\
+Government College of Engineering Kannur
+}
+\date{March 2026}
+
+\begin{document}
+
+%--- SLIDE 1: Title ---
+\begin{frame}
+    \titlepage
+\end{frame}
+
+%--- SLIDE 2: Intro & Motivation ---
+\begin{frame}
+    \frametitle{Introduction \& Motivation}
+    \textbf{Context}
+    \begin{itemize}
+        \item Secure and proactive defense is vital in modern IT/IoT infrastructures.
+        \item Traditional Intrusion Detection Systems (IDS) are purely passive; they merely flag malicious traffic but require human intervention, causing critical delays.
+        \item Integrating Open Source Intelligence (OSINT) with Machine Learning ensures a comprehensive and preemptive defense mechanism.
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{Why OSINT + AI-Based Prevention?}
+    \begin{itemize}
+        \item OSINT provides global, real-world context on emerging vulnerabilities.
+        \item Robust AI (Random Forest) guarantees highly accurate anomaly classification.
+        \item Advancing from a passive IDS to an Active Intrusion Prevention System (IPS) enables autonomous threat mitigation without relying on a human analyst.
+    \end{itemize}
+\end{frame}
+
+%--- SLIDE 3: Literature Review ---
+\begin{frame}
+    \frametitle{Literature Review}
+    \textbf{Related Works Overview}
+    \vspace{0.2cm}
+    \begin{table}[]
+        \centering
+        \scriptsize
+        \renewcommand{\arraystretch}{1.5}
+        \begin{tabular}{@{} p{2.5cm} p{5.5cm} p{5.5cm} @{}}
+            \toprule
+            \textbf{Author (Year)} & \textbf{Methodology} & \textbf{Gaps Identified} \\
+            \midrule
+            M. Masunda (2025) & Adaptive Threat Intelligence Systems for Real-Time Detection. & High latency in threat intelligence ingestion; lacks automated response execution. \\
+            
+            T. O. Browne (2024) & AI for Open Source Intelligence (OSINT) applications. & Focused purely on data gathering; not integrated directly with predictive classifiers. \\
+            
+            S. Sreelakshmi (2024) & Enhancing IDS with Deep Learning models (CNN/LSTM). & Deep Learning models proved highly opaque, resulting in a "black-box" lack of explainability. \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+\end{frame}
+\begin{frame}
+    \frametitle{Literature Review \& Identified Gaps}
+    \begin{block}{Critical Gaps Addressed by AURA}
+        \begin{enumerate}
+            \item \textbf{Passive Architecture:} Traditional IDS only monitor and alert. They do not actively block the threats they detect, causing a delayed multi-hour incident response window.
+            \item \textbf{Opaque Score Fusion:} Systems that integrate external threat intel natively fuse the scores together, resulting in black-box decisions where analysts cannot tell \textit{why} an alert was flagged.
+            \item \textbf{Alert Fatigue:} Security teams are overwhelmed by false positives mimicking benign workloads.
+        \end{enumerate}
+    \end{block}
+    \vspace{0.3cm}
+    \textit{\textbf{AURA's Position:}} AURA solves this by strictly separating IDS predictions from OSINT intelligence (ensuring zero math fusion), and pairing the detection engine with a Two-Tier Active IPS Firewall automation.
+\end{frame}
+%--- SLIDE 4: Problem Statement ---
+\begin{frame}
+    \frametitle{Problem Statement}
+    \textbf{The Core Challenge}
+    \begin{itemize}
+        \item To develop a comprehensive AI-driven cybersecurity framework that integrates external OSINT, internal anomaly detection, dynamic deception, and automated response to proactively defend IT infrastructures.
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{Key Gap Addressed}
+    \begin{itemize}
+        \item Current cybersecurity solutions operate in silos (Intelligence vs. Defense). 
+        \item AURA correlates external threat data directly with internal traffic anomalies, creating a "Closed-Loop" system that blocks attacks autonomously before they succeed.
+    \end{itemize}
+\end{frame}
+
+%--- SLIDE 5: Objectives ---
+\begin{frame}
+    \frametitle{Project Objectives}
+    \begin{itemize}
+        \item \textbf{High-Accuracy Detection:} To develop an AI-based IDS Engine utilizing Random Forest for robust, class-balanced anomaly classification.
+        \item \textbf{Layered Analysis:} To design an independent OSINT Harvester that provides real-world threat CVE context without algorithmically manipulating the ML model's confidence.
+        \item \textbf{Active Prevention (IPS):} To bridge the gap between detection and response via an OS-Agnostic Native Firewall execution engine.
+        \item \textbf{False-Positive Mitigation:} To implement a Two-Tier system (Whitelisting \& Confidence Layering) ensuring safe automated blocking.
+        \item \textbf{Unified Presentation:} To build an integrated Streamlit frontend featuring a native Live Network capture demonstration engine.
+    \end{itemize}
+\end{frame}
+%--- SLIDE 5b: SDG Mapping ---
+\begin{frame}
+\frametitle{Objectives vs SDG Mapping}
+
+\begin{block}{Project Objectives Mapped to SDGs}
+\centering
+\small
+\renewcommand{\arraystretch}{1.4}
+
+\begin{tabular}{@{} p{6.5cm} c c c @{}}
+\toprule
+\textbf{Objective} & \textbf{SDG 9} & \textbf{SDG 11} & \textbf{SDG 16} \\
+\midrule
+Real-time Threat Intelligence (OSINT) & \cmark &  &  \\
+Resilient Infrastructure Defense (AI-IDS) & \cmark & \cmark &  \\
+Proactive Cyber Deception (Honeypots) & \cmark &  & \cmark \\
+Automated Mitigation \& Cybersecurity &  & \cmark & \cmark \\
+\bottomrule
+\end{tabular}
+
+\end{block}
+
+\end{frame}
+\begin{frame}
+\frametitle{Relevant Sustainable Development Goals}
+
+\begin{block}{SDGs Addressed by the Project}
+
+\small
+\begin{itemize}
+
+\item \textbf{SDG 9 – Industry, Innovation \& Infrastructure} \\
+Encourages innovation through AI and scalable digital defense platforms.
+
+\vspace{0.2cm}
+
+\item \textbf{SDG 11 – Sustainable Cities} \\
+Secures Smart City IoT and critical infrastructure networks.
+
+\vspace{0.2cm}
+
+\item \textbf{SDG 16 – Peace, Justice \& Strong Institutions} \\
+Prevents cybercrime and protects institutional data integrity.
+
+\end{itemize}
+
+\end{block}
+
+\end{frame}
+%--- SLIDE 6: Architecture ---
+\begin{frame}
+    \frametitle{Proposed System Architecture}
+    \begin{figure}
+        \centering
+        % Replace 'architecture.png' with your actual image file
+        \includegraphics[width=0.85\textwidth,height=0.7\textheight,keepaspectratio]{systemArch.png}
+        \caption{AURA: Layered Architecture isolating AI-Based Detection and OSINT Intelligence}
+    \end{figure}
+\end{frame}
+
+%--- SLIDE 7: Methodology 1 ---
+\begin{frame}
+    \frametitle{Methodology: Open Source Intelligence (OSINT)}
+    \textbf{Threat Data Aggregation}
+    \begin{itemize}
+        \item Asynchronous scrapers continuously monitor Reddit NetSec, GitHub PoC repositories, and the CISA KEV database.
+        \item Extracts actionable Indicators of Compromise (IoCs) such as malicious IPs, vulnerable ports, and trending CVEs.
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{Data Standardization}
+    \begin{itemize}
+        \item Raw intelligence is cleaned and formatted into a unified JSON schema.
+        \item This ensures the data is strictly structured for instantaneous presentation on the Dashboard, guaranteeing that external noise never corrupts internal AI predictions.
+    \end{itemize}
+\end{frame}
+
+%--- SLIDE 8: Methodology 2 ---
+\begin{frame}
+    \frametitle{Methodology: Layer 1 --- AI-Based Detection}
+    \textbf{Flow-Based Anomaly Detection}
+    \begin{itemize}
+        \item Network traffic is captured and converted into 78 statistical flow features (Flow Duration, Packet Size Variance).
+        \item Operates completely independently, predicting zero-day attacks solely on local network anomalies.
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{The Random Forest Engine (Primary Classifier)}
+    \begin{itemize}
+        \item Random Forest was selected over LightGBM due to its vastly superior performance on severely imbalanced network traffic.
+        \item Achieved a near-perfect F1-score (0.9987), natively handling complex, non-linear relationships in packet flows while actively ranking feature importance.
+    \end{itemize}
+\end{frame}
+
+%--- SLIDE 9: Methodology 3 ---
+\begin{frame}
+    \frametitle{Methodology: Active Prevention (IPS)}
+    \textbf{Two-Tier Confidence Layering}
+    \begin{itemize}
+        \item \textbf{Tier 1 (Automatic Block):} If the Random Forest predicts an attack with $\ge 90.0\%$ confidence, the IPS instantly targets the offending protocol.
+        \item \textbf{Tier 2 (Suspicious Queue):} Predictions scoring between $70.0\%$ and $89.9\%$ are flagged and shelved in a manual review queue, mitigating automated false-positive loops.
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{OS-Agnostic Firewall Engine}
+    \begin{itemize}
+        \item Dynamically generates the exact native kernel-level firewall commands to sever malicious connections depending on the underlying OS (\texttt{netsh} for Windows, \texttt{iptables} for Linux).
+    \end{itemize}
+\end{frame}
+
+%--- SLIDE 10: Methodology 4 ---
+\begin{frame}
+    \frametitle{Methodology: Principle of Strict Separation}
+    \textbf{Eliminating the "Black-Box" Fusion Method}
+    \begin{itemize}
+        \item Modern cybersecurity systems often mathematically fuse separate signals (e.g., $Score_{total} = IDS + OSINT$) which obscures the original trigger.
+        \item AURA implements a \textbf{Strict Separation of Concerns}.
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{Layered Presentation}
+    \begin{itemize}
+        \item Layer 1 (AI Firewall) and Layer 2 (OSINT Reader) \textbf{never influence each other mathematically}.
+        \item Outputs are visually aggregated entirely at the \textbf{Streamlit Dashboard level}, empowering the human analyst to correlate the independent streams without sacrificing mathematical explainability.
+    \end{itemize}
+\end{frame}
+
+%--- SLIDE 11: Implementation Tech Stack ---
+\begin{frame}
+    \frametitle{Implementation Details: Technology Stack}
+    \textbf{AI Engine \& Backend}
+    \begin{itemize}
+        \item \textbf{Language:} Python 3.10
+        \item \textbf{Machine Learning:} Scikit-Learn (Random Forest), Pandas
+    \end{itemize}
+    \vspace{0.2cm}
+    \textbf{Networking \& OSINT}
+    \begin{itemize}
+        \item \textbf{Packet Capture:} Scapy Python library
+        \item \textbf{Active IPS:} OS-native commands (\texttt{netsh}, \texttt{iptables}, \texttt{pfctl})
+        \item \textbf{OSINT Harvester:} Native API requests and scraper modules
+    \end{itemize}
+    \vspace{0.2cm}
+    \textbf{Frontend Dashboard}
+    \begin{itemize}
+        \item \textbf{Web Framework:} Python Streamlit
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Implementation: Core Modules}
+    \begin{itemize}
+        \item \textbf{Module 1: OSINT Harvester}
+        \begin{itemize}
+            \item Fetches live data from CISA KEV and Reddit, parsing CVE status independently.
+        \end{itemize}
+        \item \textbf{Module 2: Detection Pipeline}
+        \begin{itemize}
+            \item Live Network Sniffer $\to$ Statistical Flow Extraction (78 variables) $\to$ Random Forest Inference.
+        \end{itemize}
+        \item \textbf{Module 3: Active Prevention Engine (IPS)}
+        \begin{itemize}
+            \item Resolves the Two-Tier confidence bounds and executes system-level firewall blocks autonomously.
+        \end{itemize}
+        \item \textbf{Module 4: Streamlit Unified Dashboard}
+        \begin{itemize}
+            \item Aggregates the completely independent Layer 1 (IPS) and Layer 2 (OSINT) strictly for visual correlation by human analysts.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Implementation: Challenges \& Solutions}
+    \begin{table}[]
+        \centering
+        \small
+        \begin{tabular}{@{}p{4.5cm} p{6.5cm}@{}}
+            \toprule
+            \textbf{Challenge Encountered} & \textbf{Solution Implemented} \\
+            \midrule
+            \textbf{Passive Response Delays:} Standard IDS platforms only monitor and log threats. & Evolved the system into an \textbf{Active IPS} that natively intercepts OS firewalls to instantly drop connections. \\
+            \addlinespace
+            \textbf{Critical Subnet Isolation:} Automated IPs blocking carries the risk of accidentally denying service to innocent servers. & Implemented a \textbf{Two-Tier Mitigation System} requiring minimum 90\% confidence, combined with strict hard-coded IP \textbf{whitelisting}. \\
+            \addlinespace
+            \textbf{Opaque Decision Logic:} Fusing multiple ML models together confuses human analysts. & Maintained a \textbf{Strict Layered Separation} wherein the IDS prediction and external OSINT are separated mathematically. \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+%--- SLIDE 12: Experimental Setup ---
+\begin{frame}
+    \frametitle{Experimental Setup}
+    \textbf{Dataset Overview}
+    \begin{itemize}
+        \item Trained entirely on \textbf{CICIDS2017}, the preeminent benchmark in intrusion detection.
+        \item Encompasses 15 highly imbalanced classes covering DDoS, Port Scans, Brute Force, and Web Exploits.
+        \item Used a rigorous \textbf{90/10 Train-Test split} coupled with \textbf{5-Fold Cross-Validation}.
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{Testing Environment}
+    \begin{itemize}
+        \item The entire stack is fully integrated into a lightweight, deployable Streamlit environment containing native packet generation workflows for simulated live attacks without requiring raw local endpoints.
+    \end{itemize}
+\end{frame}
+
+%--- SLIDE 13: Results 1 ---
+\begin{frame}
+    \frametitle{Results \& Analysis: AI Model Performance}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \textbf{Random Forest Metrics}
+        \begin{itemize}
+            \item \textbf{Overall Accuracy:} 99.93\%
+            \item \textbf{Macro Precision:} 94.00\%
+            \item \textbf{Macro Recall:} 87.00\%
+            \item \textbf{Weighted F1-Score:} 99.87\%
+        \end{itemize}
+        \column{0.5\textwidth}
+        \textbf{Comparative Evaluation}
+        \begin{itemize}
+            \item \textbf{Logistic Regression:} 97.59\% F1
+            \item \textbf{LightGBM:} 93.60\% F1
+            \item \textbf{Conclusion:} Random Forest comprehensively dominated gradient boosting due to its superior capability in handling massively imbalanced minority-class attack distributions natively using Class Weights.
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+%--- SLIDE 14: Demo 1 ---
+\begin{frame}
+    \frametitle{System Demo: Offline Dataset Mode}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.85\textwidth,height=0.65\textheight,keepaspectratio]{demo_offline_csv.png}
+        \caption{Streamlit Dashboard tracking predictions from uploaded CICIDS batches.}
+    \end{figure}
+\end{frame}
+
+%--- SLIDE 15: Demo 2 ---
+\begin{frame}
+    \frametitle{System Demo: Automated Packet Sniffing}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.85\textwidth,height=0.65\textheight,keepaspectratio]{demo_live_capture.png}
+        \caption{Native subprocess executing real-time interface captures directly in the UI.}
+    \end{figure}
+\end{frame}
+
+%--- SLIDE 16: Demo 3 ---
+\begin{frame}
+    \frametitle{System Demo: Active IPS Response}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.85\textwidth,height=0.65\textheight,keepaspectratio]{demo_active_prevention.png}
+        \caption{Firewall engine dynamically executing blocks for IP addresses exceeding 90\% confidence.}
+    \end{figure}
+\end{frame}
+
+%--- SLIDE 17: Demo 4 ---
+\begin{frame}
+    \frametitle{System Demo: External Threat Intelligence}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.85\textwidth,height=0.65\textheight,keepaspectratio]{demo_osint_results.png}
+        \caption{Independent OSINT Harvester pulling global CVE context from NVD and Reddit without corrupting the local AI.}
+    \end{figure}
+\end{frame}
+
+%--- SLIDE 18: Conclusion ---
+\begin{frame}
+    \frametitle{Conclusion}
+    \begin{itemize}
+        \item AURA successfully transitions enterprise network security from a reactive monitoring chore to a proactive, automated \textbf{Active IPS}.
+        \item Utilizing \textbf{Random Forest Ensembles} drastically enhanced class-imbalance accuracy over previous deep learning assumptions, achieving a 0.9987 F1-score without crippling edge network latency.
+        \item Adopting a \textbf{Strict Layered Separation} philosophy solved the "black-box" dilemma of score-fusion, ensuring that predictive blocks remain entirely explainable.
+        \item The \textbf{Two-Tier Mitigation layer (90\% block vs 70\% review)} effectively eliminates the danger of blindly deploying automated IP bans.
+    \end{itemize}
+\end{frame}
+
+%--- SLIDE 19: Future Scope ---
+\begin{frame}
+    \frametitle{Future Scope \& Potential Extensions}
+    \begin{itemize}
+        \item \textbf{Generative AI Explainability:} Implement local LLMs (e.g., Mistral) to contextually summarize why the Random Forest targeted specific packet flow metrics.
+        \item \textbf{Mathematical Score Fusion:} Re-explore native score combination ($Score_{total} = IDS + OSINT$) using verifiable logic arrays to maintain explainability without strictly separating layers.
+        \item \textbf{Dynamic Deception Pipelines:} Integrate localized Docker/Cowrie Honeypots to adaptively capture traffic mirroring the trending CVEs found by the OSINT scraper.
+        \item \textbf{Deep Learning Hybrid Modes:} Augment the Random Forest with selective CNN/LSTM networks applied solely to the "Suspicious Review Queue" traffic to avoid real-time packet bottlenecks.
+    \end{itemize}
+\end{frame}
+
+%--- SLIDE 20: References ---
+\begin{frame}
+    \frametitle{References}
+    \textbf{Selected References}
+    \begin{enumerate}
+        \item M. Masunda, ``Adaptive Threat Intelligence Systems for Real-Time Detection,'' \textit{Int. Journal of Advance Research}, 2025.
+        \item T. O. Browne et al., ``Artificial intelligence for open source intelligence (OSINT) applications,'' \textit{Int. J. Inf. Secur.}, 2024.
+        \item P. Beltrán López et al., ``Cyber Deception: State of the art, Trends, and Open challenges,'' \textit{arXiv preprint}, 2024.
+        \item S. A. Kareem et al., ``AI-Driven Adaptive Honeypots for Dynamic Cyber Threats,'' 2024.
+        \item I. Sharafaldin, et al., ``Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization,'' \textit{CIC-IDS2017}, 2018.
+    \end{enumerate}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,247 @@
+\chapter{System Design and Methodology}
+
+\section{Proposed System Architecture}
+The AURA framework operates on a layered, modular architecture designed to provide clear, explainable, and independently verifiable cybersecurity analysis. Unlike traditional monolithic intrusion detection systems that fuse multiple data sources into opaque composite scores, AURA implements a principled \textit{separation of concerns}. The architecture comprises two independent analytical layers—an AI-based Intrusion Detection System (IDS) and an OSINT Threat Intelligence module—whose outputs are presented together on a unified frontend dashboard without mathematical interdependence.
+
+This layered design philosophy ensures that:
+\begin{itemize}
+    \item Each layer can be independently developed, tested, and improved.
+    \item No error propagation occurs between layers, as there is no score fusion or weighted combination.
+    \item The system remains fully explainable, with each component's output traceable to its respective data source.
+    \item The modular structure supports scalability and future extension.
+\end{itemize}
+
+The operational pipeline of AURA follows a straightforward flow:
+
+\begin{enumerate}
+    \item \textbf{Data Input:} The user selects or uploads a dataset sample (from CICIDS2017) through the frontend dashboard.
+    \item \textbf{Layer 1 — IDS Analysis:} The selected sample is processed by the trained ML model, which predicts the traffic type (benign or specific attack) and provides a confidence score.
+    \item \textbf{Layer 2 — OSINT Enrichment:} Independently, the OSINT module fetches related threat intelligence—CVEs, exploit references, and threat descriptions—from external sources.
+    \item \textbf{Dashboard Display:} Both outputs are presented side-by-side on the frontend, enabling the analyst to correlate IDS predictions with real-world threat context.
+\end{enumerate}
+
+% NOTE: Replace systemArch.jpg with a new layered architecture diagram
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.85\textwidth]{Images/systemArch.jpg}
+%     \caption{AURA Layered System Architecture Diagram}
+%     \label{fig:arch}
+% \end{figure}
+
+\section{Layer 1: AI-Based Intrusion Detection System}
+The IDS layer serves as the primary detection component of AURA, tasked with classifying network traffic records as either benign or a specific attack type. It employs supervised machine learning classifiers trained on a benchmark intrusion detection dataset, with rigorous validation to ensure generalization and reliability.
+
+\subsection{Dataset: CICIDS2017}
+AURA utilizes the \textbf{Canadian Institute for Cybersecurity Intrusion Detection Systems 2017 (CICIDS2017)} dataset~\cite{sharafaldin2018}, one of the most widely used benchmark datasets in intrusion detection research. The dataset was generated over a five-day period using a comprehensive network topology that simulates realistic benign and attack traffic.
+
+Key characteristics of the CICIDS2017 dataset include:
+\begin{itemize}
+    \item \textbf{Realistic Traffic:} Contains both benign background traffic and a variety of contemporary attack types.
+    \item \textbf{Attack Categories:} Includes DDoS, DoS (Slowloris, Slowhttptest, Hulk, GoldenEye), Brute Force (FTP, SSH), Web Attacks (SQL Injection, XSS, Brute Force), Infiltration, Port Scan, and Botnet traffic.
+    \item \textbf{Feature Set:} Each network flow is represented by 78 statistical features extracted using CICFlowMeter, including temporal statistics (flow duration, inter-arrival times), spatial statistics (packet length mean, variance), and protocol-level statistics (flag counts, header lengths).
+    \item \textbf{Labeled Data:} All records are labeled with the corresponding traffic type, enabling supervised learning.
+\end{itemize}
+
+\subsection{Data Preprocessing}
+Before training, the raw dataset undergoes several preprocessing steps to ensure data quality:
+
+\begin{enumerate}
+    \item \textbf{Missing Value Handling:} Records with missing or infinite values are identified and removed, as they can destabilize model training.
+    \item \textbf{Feature Selection:} Redundant and constant-value features are dropped. Features with near-zero variance are eliminated to reduce dimensionality without losing discriminative power.
+    \item \textbf{Normalization:} All numeric features are scaled using Standard Scaling (zero mean, unit variance) to ensure that features with larger magnitudes do not dominate the learning process.
+    \item \textbf{Label Encoding:} Categorical attack labels are encoded into numeric form for compatibility with ML classifiers.
+\end{enumerate}
+
+\subsection{Train-Test Split Strategy}
+The preprocessed dataset is partitioned using a \textbf{90--10 holdout split}:
+\begin{itemize}
+    \item \textbf{90\% Training Set:} Used for model training and cross-validation.
+    \item \textbf{10\% Test Set:} Held out as unseen data for final model evaluation. This data is never exposed to the model during training or hyperparameter tuning.
+\end{itemize}
+
+The split is performed using \textbf{stratified sampling} to ensure that the class distribution in both training and test sets mirrors the original dataset, preventing bias toward majority classes.
+
+\subsection{5-Fold Cross-Validation}
+To ensure that the model's performance is not an artifact of a particular train-test partition, AURA employs \textbf{5-fold cross-validation} during the training phase. In this methodology:
+
+\begin{enumerate}
+    \item The 90\% training set is divided into 5 equal-sized folds.
+    \item For each iteration, 4 folds are used for training and 1 fold is used for validation.
+    \item This process is repeated 5 times, with each fold serving as the validation set exactly once.
+    \item The final cross-validation score is computed as the mean of the 5 individual fold scores.
+\end{enumerate}
+
+This approach provides a reliable estimate of model generalization, reduces overfitting risk, and is widely recognized as a rigorous validation methodology in machine learning research.
+
+\subsection{Machine Learning Models}
+AURA trains and evaluates four supervised classifiers. LightGBM is used as the \textbf{primary model}, while Random Forest, XGBoost, and Logistic Regression serve as comparative baselines.
+
+\subsubsection{LightGBM (Primary Model)}
+\textbf{Light Gradient Boosting Machine (LightGBM)}~\cite{ke2017} is a gradient boosting framework that uses tree-based learning algorithms. It is specifically chosen as the primary classifier for two key advantages:
+
+\begin{enumerate}
+    \item \textbf{Leaf-wise Tree Growth:} Unlike level-wise growth used in traditional boosting, LightGBM selects the leaf with maximum delta loss to grow. This leads to faster convergence and lower error rates for the same computational cost.
+    \item \textbf{Histogram-based Algorithms:} It buckets continuous feature values into discrete bins, significantly reducing memory usage and speeding up the training and inference process.
+\end{enumerate}
+
+LightGBM offers an excellent balance of accuracy, speed, and interpretability for tabular network flow data, making it well-suited for intrusion detection tasks. Furthermore, it provides transparent \textbf{feature importance scores}, enabling analysts to understand which network characteristics contribute most to detection decisions.
+
+% --- FEATURE IMPORTANCE GRAPH ---
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/feature_importance.png}
+    \caption{Top 10 Feature Importance ranking extracted from the LightGBM classifier, highlighting the significance of Flow Duration and Packet Length statistics.}
+    \label{fig:feat_imp}
+\end{figure}
+% --------------------------------
+
+\subsubsection{Random Forest}
+\textbf{Random Forest}~\cite{breiman2001} is an ensemble learning method that constructs multiple decision trees during training and outputs the mode of the classes (classification) of the individual trees. Each tree is trained on a bootstrapped sample of the data (bagging), and at each split, a random subset of features is considered. This randomization reduces overfitting and improves generalization. Random Forest is known for its robustness to noisy data and provides feature importance estimates.
+
+\subsubsection{XGBoost}
+\textbf{Extreme Gradient Boosting (XGBoost)}~\cite{chen2016} is an optimized implementation of gradient boosting machines that incorporates L1 and L2 regularization to prevent overfitting. It builds an ensemble of decision trees sequentially, with each new tree correcting the errors of the previous ensemble. XGBoost includes advanced features such as tree pruning, handling of missing values, and parallel processing, making it one of the most effective classifiers for structured data.
+
+\subsubsection{Logistic Regression}
+\textbf{Logistic Regression} is a linear classification algorithm that models the probability of class membership using the logistic (sigmoid) function. While simpler than ensemble methods, it serves as an important baseline to establish a performance floor. Its inclusion allows for meaningful comparison between linear and non-linear classifiers, demonstrating the value of complex ensemble methods for intrusion detection.
+
+\subsection{Hyperparameter Tuning}
+For each model, key hyperparameters are tuned to optimize classification performance. The tuning process employs grid search or randomized search with cross-validation scoring. Key hyperparameters tuned include:
+
+\begin{itemize}
+    \item \textbf{LightGBM:} Number of estimators, learning rate, maximum depth, number of leaves, minimum child samples.
+    \item \textbf{Random Forest:} Number of trees, maximum depth, minimum samples per split, maximum features.
+    \item \textbf{XGBoost:} Number of estimators, learning rate, maximum depth, regularization parameters ($\lambda$, $\alpha$).
+    \item \textbf{Logistic Regression:} Regularization strength (C), solver algorithm.
+\end{itemize}
+
+\subsection{Evaluation Metrics}
+The trained models are evaluated on the held-out 10\% test set using the following standard classification metrics:
+
+\begin{itemize}
+    \item \textbf{Accuracy:} The ratio of correctly classified samples to the total number of samples. Provides an overall measure of model correctness.
+    \item \textbf{Precision:} The ratio of true positive predictions to all positive predictions. Measures the model's ability to avoid false alarms.
+    \item \textbf{Recall (Sensitivity):} The ratio of true positive predictions to all actual positive samples. Measures the model's ability to detect all attacks.
+    \item \textbf{F1-Score:} The harmonic mean of Precision and Recall, providing a single metric that balances both concerns. Particularly important for imbalanced datasets.
+    \item \textbf{Confusion Matrix:} A tabular visualization showing the distribution of predictions across all classes, revealing per-class strengths and misclassification patterns.
+\end{itemize}
+
+\subsection{JA3 Fingerprinting}
+In addition to ML-based classification, AURA incorporates \textbf{JA3 Fingerprinting} as a complementary detection technique to address the challenge of encrypted traffic. Modern malware extensively utilizes encryption (HTTPS/TLS) to hide payloads, rendering traditional Deep Packet Inspection (DPI) ineffective without resource-heavy decryption.
+
+The theoretical basis of JA3 is that specific client applications (e.g., standard browsers vs. Python scripts vs. malware bots) use distinct libraries and configurations to initiate SSL handshakes. These parameters—such as the order of supported ciphers or the choice of elliptic curves—rarely change for a specific tool. The JA3 fingerprint is constructed by extracting five specific fields from the TLS Client Hello packet: SSL Version ($V_{ssl}$), Accepted Ciphers ($C$), List of Extensions ($E$), Elliptic Curves ($E_c$), and Elliptic Curve Point Formats ($E_{fmt}$). These are concatenated and hashed using MD5:
+\begin{equation}
+    JA3_{fingerprint} = \text{MD5}(V_{ssl} || C || E || E_c || E_{fmt})
+\end{equation}
+This hash allows AURA to identify malicious client applications (e.g., Mirai botnets, Cobalt Strike beacons) based solely on their cryptographic handshake ``DNA,'' independent of IP address or payload encryption. Known malicious JA3 hashes are maintained in a blacklist and matched against incoming connections as a pre-filtering stage.
+
+\section{Layer 2: OSINT Threat Intelligence}
+The OSINT (Open Source Intelligence) layer operates as an \textbf{independent enrichment module} that provides external, real-world context about cybersecurity threats. This layer does not receive input from the IDS layer, does not produce a score that influences IDS predictions, and has no mathematical coupling with Layer~1.
+
+\subsection{Design Philosophy}
+The fundamental design principle of the OSINT layer is \textit{informational independence}. Its purpose is to provide analysts with contextual intelligence that aids interpretation—not to alter or override detection decisions. This separation ensures:
+\begin{itemize}
+    \item Predictions from the IDS layer are not inflated or suppressed by external signals.
+    \item The OSINT module can be evaluated, updated, or replaced independently.
+    \item Analysts retain full agency in correlating detection outputs with external intelligence.
+\end{itemize}
+
+\subsection{Data Sources}
+The OSINT module harvests threat intelligence from three primary external sources:
+
+\begin{itemize}
+    \item \textbf{Reddit:} Monitors cybersecurity-focused subreddits (e.g., \texttt{/r/netsec}, \texttt{/r/cybersecurity}) for community discussions about emerging vulnerabilities, exploit techniques, and threat advisories. Social platforms often serve as early warning systems where researchers discuss novel anomalies before official designations exist.
+    \item \textbf{GitHub:} Queries the GitHub API to identify repositories containing Proof-of-Concept (PoC) exploit code for emerging CVEs. The availability of public PoC code represents a critical phase in the vulnerability lifecycle, transitioning a threat from theoretical to weaponized.
+    \item \textbf{CISA KEV (Known Exploited Vulnerabilities):} Ingests the CISA catalog of vulnerabilities that are confirmed to be actively exploited in the wild. This source provides authoritative, ground-truth confirmation of active threats.
+\end{itemize}
+
+\subsection{Intelligence Processing Features}
+The OSINT module performs the following intelligence operations:
+
+\begin{itemize}
+    \item \textbf{CVE Extraction:} Automatically identifies and extracts CVE identifiers (e.g., CVE-2021-44228) from harvested text, linking them to detailed vulnerability descriptions and severity ratings.
+    \item \textbf{IOC Parsing:} Parses Indicators of Compromise (IoCs) such as IP addresses, domain names, and file hashes from threat reports and community discussions.
+    \item \textbf{Threat Correlation:} Correlates extracted CVEs and IoCs with known attack patterns, mapping them to relevant threat categories (e.g., remote code execution, privilege escalation, denial of service).
+\end{itemize}
+
+\subsection{Output Format}
+For each query, the OSINT module produces:
+\begin{itemize}
+    \item A list of related CVEs with severity levels (Critical, High, Medium, Low).
+    \item Links to exploit Proof-of-Concept repositories on GitHub.
+    \item Threat summaries describing the nature, impact, and scope of identified vulnerabilities.
+    \item Publication timestamps and source attribution for traceability.
+\end{itemize}
+
+\section{Frontend Dashboard}
+The frontend dashboard serves as the unified presentation layer that visually integrates the outputs of both the IDS and OSINT modules. It is implemented as a web-based application providing an intuitive interface for security analysts.
+
+\subsection{Dashboard Architecture}
+The dashboard is built using a React-based frontend communicating with a Flask/FastAPI backend. The backend serves as an intermediary, routing requests to the appropriate analytical layer and aggregating results for display.
+
+\subsection{Key Features}
+The dashboard provides the following capabilities:
+
+\begin{itemize}
+    \item \textbf{Security Overview (Dashboard Page):} Displays summary statistics including total threats detected, active alerts, blocked attacks, and system health status. Includes a 24-hour threat detection trend graph and weekly activity visualization.
+
+    \item \textbf{Control Center:} Provides centralized management of AURA's analytical modules. Displays the operational status, uptime, and detection counts for each layer (IDS, OSINT Harvester). Includes OSINT search functionality for querying CVEs by keyword and severity level.
+
+    \item \textbf{Alert Assessment:} Presents detected threats in a detailed tabular format with columns for timestamp, source IP, attack type, severity, description, status, and analyst assessment. Enables analysts to label alerts as ``Attack'' or ``False Positive'' for model retraining purposes. Supports filtering by status and severity.
+
+    \item \textbf{IDS Results View:} Displays the predicted attack label and confidence score for selected dataset samples.
+
+    \item \textbf{OSINT Intelligence View:} Shows related CVEs, exploit links, and threat summaries retrieved from external sources. CVEs are displayed with severity badges and detailed descriptions.
+
+    \item \textbf{Prediction Logs:} Maintains a historical record of all IDS predictions for review and audit purposes.
+\end{itemize}
+
+% --- DASHBOARD SCREENSHOTS ---
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Images/dashboard_main.png}
+    \caption{AURA Security Dashboard — Main overview showing threat detection trends, active alerts, and system health metrics.}
+    \label{fig:dashboard_main}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Images/control_centre.png}
+    \caption{AURA Control Center — Centralized management of IDS and OSINT Harvester modules with operational status and OSINT search functionality.}
+    \label{fig:control_centre}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Images/osint_console.png}
+    \caption{OSINT Search Results — CVE intelligence with severity ratings, descriptions, and publication details retrieved from external sources.}
+    \label{fig:osint_console}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Images/alert_assessment.png}
+    \caption{Alert Assessment Interface — Detailed threat analysis table with analyst assessment functionality for labeling alerts.}
+    \label{fig:alert_assessment}
+\end{figure}
+% ------------------------------
+
+\section{Technology Stack}
+Table~\ref{tab:tech_stack} summarizes the technologies used in the implementation of AURA.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Component} & \textbf{Technology} \\ \hline
+ML / Backend & Python (Scikit-learn, XGBoost, LightGBM, Flask/FastAPI) \\ \hline
+Dataset & CICIDS2017 \\ \hline
+OSINT Module & Python-based harvesting pipeline \\ \hline
+Frontend & React (Vite) \\ \hline
+Data Storage & JSON / CSV \\ \hline
+Cross-Validation & Scikit-learn StratifiedKFold \\ \hline
+Visualization & Matplotlib, Seaborn \\ \hline
+\end{tabular}
+\caption{AURA Technology Stack}
+\label{tab:tech_stack}
+\end{table}

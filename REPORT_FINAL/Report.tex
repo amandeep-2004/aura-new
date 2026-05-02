@@ -1,0 +1,163 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[left=3.5cm,top=1.5cm,right=3cm,bottom=4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{cite}
+\usepackage{framed}
+\usepackage{a4wide}
+\usepackage{float}
+\usepackage{epsfig}
+\usepackage{longtable}
+\usepackage{enumerate}
+\usepackage{afterpage}
+\usepackage{multirow}
+\usepackage{ragged2e}
+\usepackage{gensymb}
+\usepackage{amsfonts} 
+\usepackage{setspace}           
+\usepackage{float}
+\usepackage{txfonts}
+\usepackage{lipsum}
+\usepackage{blindtext}
+\usepackage{xpatch}
+\usepackage{url}
+\usepackage{leqno}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{lscape}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{array}
+\usepackage[utf8]{inputenc}
+\usepackage{multicol}
+\usepackage{caption}
+\usepackage{algorithm,algpseudocode}
+\usepackage{booktabs}
+
+\newcommand{\Usefont}[1]{\fontfamily{#1}\selectfont}
+\usepackage{lscape}
+
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=false,
+	linkcolor=red,
+	citecolor=red,
+	pdfborder={0 0 0},
+}
+\usepackage{url}
+
+\renewcommand{\baselinestretch}{1.7} 
+\linespread{1.5}
+
+\usepackage[intoc, english]{nomencl}
+\hyphenpenalty=5000
+\tolerance=1000
+
+\usepackage[nottoc]{tocbibind}
+\bibliographystyle{IEEEtran}
+\renewcommand{\bibname}{References}
+
+\graphicspath{{./Images/}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Meta Data
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def \title{AURA: Adaptive Unified Response Agent for Intelligent Cyber Defense} % Project title
+
+\def \dept{Computer Science and Engineering} %Department
+\def \Degree{Bachelor of Technology} %degree
+\def \branch{Computer Science and Engineering} %branch
+\def \college{Government College of Engineering Kannur} % Name of the College
+\def \collegeplace{Kannur} % Location of the College
+
+\def \hod{Dr. Rafeeque P.C} %Head of Department
+\def \hoddes{Professor and Head} %HOD designation
+
+\def \acadyear{2025 - 26} % Academic year
+\def \month{April 2026} %Month of Report submission
+\def \date{04-04-2026} %Date of signing the declaration
+
+
+\def \studentA{Abhinav Anil K} %Project batch member 1
+\def \studentAroll{KNR22CS002} % Project batch member 1 ktu id
+
+\def \studentB{Abin Raj M K} %Project batch member 2
+\def \studentBroll{KNR22CS005} % Project batch member 2 ktu id
+
+\def \studentC{Amandeep S} %Project batch member 3
+\def \studentCroll{KNR22CS007} % Project batch member 3 ktu id
+
+\def \studentD{Anaswara K S} %Project batch member 4
+\def \studentDroll{KNR22CS012} % Project batch member 4 ktu id
+
+\def \studentE{Aswanth S} %Project batch member 5
+\def \studentEroll{KNR22CS021} % Project batch member 5 ktu id
+
+\def \guide{Prof. Soubhagya V N} %Project guide
+\def \guidedes{Assistant Professor}%project guide designation
+
+\def \projcordinatorA{Dr. Rafeeque P.C}% Project coordinator 1 
+\def \projcordinatorAdes{Professor}% Project coordinator 1 designation
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FrontMatter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\include{SupportMatter/coverpage}
+\include{SupportMatter/certificate} 
+\include{SupportMatter/declaration}
+
+\pagenumbering{roman} 
+
+\include{SupportMatter/Abstract}
+\include{SupportMatter/Acknowledgments} 
+
+\thispagestyle{empty}
+\newpage
+
+%%**********************Table of Contents***********************
+\tableofcontents
+\listoffigures
+\listoftables
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Main Content
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cleardoublepage
+\setcounter{page}{1}
+\pagenumbering{arabic}
+
+%% Chapter 1: Introduction
+\input{Chapters/Chapter1_Introduction.tex}
+
+%% Chapter 2: Literature Review
+\input{Chapters/Chapter2_LiteratureReview.tex}
+
+%% Chapter 3: Problem Statement, Objectives & SDG Mapping
+\input{Chapters/Chapter3_ProblemStatement.tex}
+
+%% Chapter 4: System Design & Methodology
+\input{Chapters/Chapter4_DesignMethodology.tex}
+
+%% Chapter 5: Experimental Results & Analysis
+\input{Chapters/Chapter5_ExperimentalResults.tex}
+
+%% Chapter 6: Conclusion & Future Work
+\input{Chapters/Chapter6_Conclusion.tex}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Bibliography 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\bibliography{IEEEabrv,reference.bib}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}

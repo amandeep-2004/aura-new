@@ -1,0 +1,22 @@
+# AURA IPS Upgrade Walkthrough
+
+I have successfully upgraded AURA to proactively mitigate threats by automatically mapping malicious network flows to the corresponding Source IP and issuing firewall commands.
+
+## Feature Breakdown
+
+### 1. The Firewall Manager Plugin
+A new module was created at `modules/firewall_manager.py`. It is responsible for generating OS-level commands (e.g., `netsh` for Windows, `iptables` for Linux) to actually drop packets from the attacker.
+
+It also introduces the `WHITELIST_IPS` filter. This prevents critical IPs (like localhost `127.0.0.1`, `8.8.8.8`, and local `192.168.x.x` subnets) from ever getting locked out, even if the model predicts an anomaly. 
+
+### 2. Upgraded Network Capture
+The core packet parsing script `realtime_capture.py` was altered. Before, it dropped the `src_ip` column so it wouldn't confuse the Machine Learning model. Now, it copies the IP into a `"Source IP"` field just before prediction. This allows us to link the prediction back to the exact IP that caused the anomaly without affecting the model's accuracy.
+
+### 3. Smart Attack Filtering & UI Integration
+In `app.py`, under the **Threat Prediction** tab, there are now two new status panels at the bottom of the page:
+
+- **🚨 Actively Blocked IPs**: If the model is **>= 90%** confident that a threat is occurring from a non-whitelisted IP, it is immediately placed in this queue and a simulated OS Firewall command is generated.
+- **⚠️ Suspicious IPs Pending Review**: To solve your problem with False Positives (like sudden high-volume legitimate traffic looking like a DDoS), we added human-review logic. If the prediction is between **70% to 89%** confident, it is NOT blocked. Instead, it gets added directly to the Suspicious queue where an Admin can look at it. There is a **[Block IP]** button next to it if you determine it really is malicious.
+
+> [!TIP]
+> **Check Out the New Flow**: Run the application via `streamlit run app.py` and upload a CSV via the Threat Prediction tab to see the new queues auto-populate based on whether the engine believes the IP poses an immediate threat.

@@ -1,0 +1,22 @@
+% %============================= abstract.tex================================
+
+%============================= abstract.tex================================
+\chapter*{Abstract}%
+%\addcontentsline{toc}{chapter}{\numberline{}Abstract}%
+\addcontentsline{toc}{chapter}{Abstract}%
+
+
+Cybersecurity in the modern digital era demands intelligent, adaptive, and interpretable defense mechanisms capable of countering rapidly evolving threats. Traditional intrusion detection systems often operate reactively, relying on static signatures that struggle to keep pace with zero-day exploits and sophisticated attack vectors. This work presents AURA (Adaptive Unified Response Agent for Intelligent Cyber Defense), a layered cybersecurity analysis system designed to provide clear, modular, and explainable threat detection and intelligence. Unlike conventional monolithic approaches, AURA adopts a \textbf{layered architecture} comprising two independent analytical components. \textbf{Layer~1} employs a machine learning--based Intrusion Detection System trained on the CICIDS2017 dataset, utilizing \textbf{LightGBM} as the primary classifier alongside Random Forest, XGBoost, and Logistic Regression for comparative evaluation. The IDS layer further incorporates \textbf{JA3 fingerprinting} to identify malicious clients based on their TLS handshake parameters, enabling detection of threats within encrypted traffic without payload decryption. The model is rigorously validated using a 90--10 train-test split with \textbf{5-fold cross-validation} to ensure generalization and research credibility. \textbf{Layer~2} implements an independent OSINT (Open Source Intelligence) threat intelligence module that harvests real-world threat context from Reddit, GitHub, and the CISA Known Exploited Vulnerabilities catalog, providing CVE extraction, IOC parsing, and threat correlation. Crucially, these two layers operate independently---the OSINT module does not influence the IDS prediction and no score fusion is performed---ensuring complete explainability through separation of concerns. A unified frontend dashboard presents both outputs side-by-side, enabling analysts to correlate machine learning predictions with external threat intelligence for informed decision-making. Experimental results demonstrate that the layered approach achieves high detection accuracy while maintaining modularity, interpretability, and scalability.
+
+\vfill
+\begin{flushright}
+	\textbf{\studentA} \\
+	\textbf{\studentB} \\
+	\textbf{\studentC} \\
+	\textbf{\studentD} \\
+	\textbf{\studentE}\\
+\end{flushright}
+
+\thispagestyle{plain}
+%=======================================================================
+

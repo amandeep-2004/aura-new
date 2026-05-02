@@ -1,0 +1,18 @@
+%============================= abstract.tex================================
+\chapter*{Abstract}%
+\addcontentsline{toc}{chapter}{Abstract}%
+
+
+This work presents AURA (Adaptive Unified Response Agent for Intelligent Cyber Defense), a layered cybersecurity framework that upgrades conventional intrusion detection into a proactive \textbf{Intrusion Prevention System (IPS)}. AURA comprises two independent components. \textbf{Layer~1} employs a \textbf{Random Forest} classifier trained on the CICIDS2017 dataset (F1-score: 0.9987). It features an \textbf{OS-Agnostic Firewall Engine} and a \textbf{Two-Tier False-Positive Mitigation System}. Threats predicted with $\ge$ 90\% confidence trigger automatic native firewall blocks, while predictions between 70\%--89.9\% are queued for human review. Hard-coded whitelisting shields critical internal subnets from accidental isolation. \textbf{Layer~2} implements an independent OSINT module harvesting real-world context from Reddit, GitHub, and CISA KEV to provide CVE extraction and threat correlation without mathematically influencing the IPS prediction. Finally, AURA features a unified dashboard equipped with a \textbf{Live Network Demonstration Engine} for real-time packet sniffing and automated prevention execution, achieving highly accurate, explainable, zero-intervention cyber defense.
+
+\vspace{1.5cm}
+\begin{flushright}
+	\textbf{\studentA} \\
+	\textbf{\studentB} \\
+	\textbf{\studentC} \\
+	\textbf{\studentD} \\
+	\textbf{\studentE}\\
+\end{flushright}
+
+\thispagestyle{plain}
+%=======================================================================

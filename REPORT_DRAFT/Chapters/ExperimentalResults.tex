@@ -1,0 +1,212 @@
+\chapter{Experimental Results and Analysis}
+
+This chapter presents the experimental setup, evaluation results, and comparative analysis of the machine learning models employed in AURA's IDS layer. The OSINT module's output is also demonstrated through representative examples. All results are evaluated using standard classification metrics to establish the effectiveness and reliability of the proposed system.
+
+\section{Experimental Setup}
+
+\subsection{Hardware and Software Environment}
+The experiments were conducted using the following configuration:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Component} & \textbf{Specification} \\ \hline
+Operating System & Ubuntu 22.04 / Windows 11 \\ \hline
+Programming Language & Python 3.10 \\ \hline
+ML Libraries & Scikit-learn, XGBoost, LightGBM \\ \hline
+Data Processing & Pandas, NumPy \\ \hline
+Visualization & Matplotlib, Seaborn \\ \hline
+% Processor & \textit{[TODO: Add your processor details]} \\ \hline
+% RAM & \textit{[TODO: Add RAM specification]} \\ \hline
+\end{tabular}
+\caption{Experimental Environment Configuration}
+\label{tab:exp_setup}
+\end{table}
+
+\subsection{Dataset Summary}
+The CICIDS2017 dataset was used for all experiments. After preprocessing (removal of missing and infinite values), the dataset statistics are summarized below:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Parameter} & \textbf{Value} \\ \hline
+Total Samples (after preprocessing) & \textit{[TODO: Add total sample count]} \\ \hline
+Number of Features (after selection) & \textit{[TODO: Add feature count]} \\ \hline
+Number of Classes & \textit{[TODO: Add class count]} \\ \hline
+Training Set Size (90\%) & \textit{[TODO: Add training size]} \\ \hline
+Test Set Size (10\%) & \textit{[TODO: Add test size]} \\ \hline
+Cross-Validation Folds & 5 \\ \hline
+\end{tabular}
+\caption{Dataset Statistics Summary}
+\label{tab:dataset_stats}
+\end{table}
+
+The class distribution of the dataset is shown in Table~\ref{tab:class_dist}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Traffic Class} & \textbf{Sample Count} & \textbf{Percentage (\%)} \\ \hline
+BENIGN & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+DDoS & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+DoS Hulk & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+DoS GoldenEye & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+DoS Slowloris & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+DoS Slowhttptest & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+PortScan & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+FTP-Patator & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+SSH-Patator & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+Web Attack -- Brute Force & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+Web Attack -- SQL Injection & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+Web Attack -- XSS & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+Bot & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+Infiltration & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+Heartbleed & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+\textbf{Total} & \textit{[TODO]} & \textbf{100.00} \\ \hline
+\end{tabular}
+\caption{Class Distribution of CICIDS2017 Dataset}
+\label{tab:class_dist}
+\end{table}
+
+\section{Model Performance Results}
+
+\subsection{Test Set Performance Comparison}
+Table~\ref{tab:model_comparison} presents the classification performance of all four models on the held-out 10\% test set.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Model} & \textbf{Accuracy (\%)} & \textbf{Precision (\%)} & \textbf{Recall (\%)} & \textbf{F1-Score (\%)} \\ \hline
+\textbf{LightGBM (Primary)} & \textit{[TODO]} & \textit{[TODO]} & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+Random Forest & \textit{[TODO]} & \textit{[TODO]} & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+XGBoost & \textit{[TODO]} & \textit{[TODO]} & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+Logistic Regression & \textit{[TODO]} & \textit{[TODO]} & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+\end{tabular}
+\caption{Performance Comparison of ML Models on CICIDS2017 Test Set}
+\label{tab:model_comparison}
+\end{table}
+
+% [TODO: Add interpretation paragraph here]
+% Example: "As shown in Table~\ref{tab:model_comparison}, LightGBM achieves the highest overall performance with an accuracy of XX\%, followed closely by XGBoost and Random Forest. Logistic Regression, while serving as a useful linear baseline, demonstrates comparatively lower performance, confirming the advantage of ensemble methods for intrusion detection on tabular data."
+
+\subsection{5-Fold Cross-Validation Results}
+To verify the consistency and generalization capability of each model, 5-fold cross-validation was performed on the 90\% training set. Table~\ref{tab:cv_results} reports the mean accuracy and standard deviation across all five folds.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Model} & \textbf{Mean CV Accuracy (\%)} & \textbf{Std. Deviation} \\ \hline
+\textbf{LightGBM (Primary)} & \textit{[TODO]} & \textit{$\pm$ [TODO]} \\ \hline
+Random Forest & \textit{[TODO]} & \textit{$\pm$ [TODO]} \\ \hline
+XGBoost & \textit{[TODO]} & \textit{$\pm$ [TODO]} \\ \hline
+Logistic Regression & \textit{[TODO]} & \textit{$\pm$ [TODO]} \\ \hline
+\end{tabular}
+\caption{5-Fold Cross-Validation Results}
+\label{tab:cv_results}
+\end{table}
+
+% [TODO: Add interpretation paragraph here]
+% Example: "The low standard deviation across folds for LightGBM ($\pm$ 0.XX) indicates consistent performance across different data partitions, confirming that the model generalizes well and is not overfitting to a specific subset of the training data."
+
+\subsection{Per-Fold Accuracy Breakdown}
+Table~\ref{tab:fold_breakdown} provides the accuracy for each individual fold for the primary model (LightGBM).
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Fold} & \textbf{Accuracy (\%)} \\ \hline
+Fold 1 & \textit{[TODO]} \\ \hline
+Fold 2 & \textit{[TODO]} \\ \hline
+Fold 3 & \textit{[TODO]} \\ \hline
+Fold 4 & \textit{[TODO]} \\ \hline
+Fold 5 & \textit{[TODO]} \\ \hline
+\textbf{Mean} & \textit{[TODO]} \\ \hline
+\end{tabular}
+\caption{Per-Fold Accuracy for LightGBM (5-Fold CV)}
+\label{tab:fold_breakdown}
+\end{table}
+
+\section{Confusion Matrix Analysis}
+The confusion matrix for the primary model (LightGBM) evaluated on the test set is shown in Figure~\ref{fig:conf_matrix}. The confusion matrix provides a detailed view of per-class classification performance, revealing which attack types are most reliably detected and where misclassifications occur.
+
+% --- CONFUSION MATRIX GRAPH ---
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/confusion_matrix.png}
+    \caption{Confusion Matrix for the LightGBM classifier on the CICIDS2017 test set.}
+    \label{fig:conf_matrix}
+\end{figure}
+% ------------------------------
+
+% [TODO: Add interpretation paragraph here]
+% Example: "The confusion matrix reveals that the LightGBM model achieves near-perfect classification for majority classes such as BENIGN and DDoS. Minor misclassifications are observed between closely related attack types such as DoS Slowloris and DoS Slowhttptest, which share similar traffic characteristics. The diagonal dominance of the matrix confirms the model's high overall discrimination capability."
+
+\section{Comparative Analysis}
+This section provides a comparative discussion of the four models, analyzing their relative strengths and weaknesses for intrusion detection.
+
+% [TODO: Add comparative analysis paragraphs]
+% Suggested structure:
+% 1. LightGBM vs XGBoost: Both gradient boosting methods; discuss speed vs accuracy tradeoffs
+% 2. LightGBM vs Random Forest: Boosting vs bagging; discuss which performs better on imbalanced classes
+% 3. Ensemble Methods vs Logistic Regression: Non-linear vs linear; demonstrate advantage of complex models
+% 4. Overall conclusion: Justify LightGBM as primary model choice
+
+% [TODO: Consider adding a bar chart comparing model accuracies]
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{Images/model_comparison.png}
+%     \caption{Comparative bar chart of model accuracies on the CICIDS2017 test set.}
+%     \label{fig:model_comparison}
+% \end{figure}
+
+\section{OSINT Module Results}
+The OSINT threat intelligence module was evaluated by querying its data sources for known vulnerability scenarios. Table~\ref{tab:osint_sample} presents representative sample outputs demonstrating the module's ability to extract and present actionable threat intelligence.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|p{2.5cm}|p{2cm}|p{4cm}|p{6cm}|}
+\hline
+\textbf{CVE ID} & \textbf{Severity} & \textbf{Source} & \textbf{Description} \\ \hline
+\textit{[TODO]} & \textit{[TODO]} & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+\textit{[TODO]} & \textit{[TODO]} & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+\textit{[TODO]} & \textit{[TODO]} & \textit{[TODO]} & \textit{[TODO]} \\ \hline
+\end{tabular}
+\caption{Sample OSINT Module Output — CVE Intelligence}
+\label{tab:osint_sample}
+\end{table}
+
+% [TODO: Add paragraph describing OSINT results]
+% Example: "The OSINT module successfully retrieved 43 items including 20 CVEs from its data sources, with severity levels ranging from Critical to Low. The module demonstrated effective CVE extraction and threat correlation capabilities, providing analysts with actionable context for interpreting IDS predictions."
+
+\section{Dashboard Integration Results}
+The unified frontend dashboard successfully integrates outputs from both the IDS and OSINT layers, presenting them side-by-side for analyst review. Figure~\ref{fig:running} shows the system startup process, demonstrating the initialization of all AURA components including the Dashboard API, Frontend, IDS Detector, and OSINT Harvester.
+
+% --- SYSTEM STARTUP ---
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Images/running.png}
+    \caption{AURA System Startup — Initialization of all analytical layers and dashboard components.}
+    \label{fig:running}
+\end{figure}
+% ----------------------
+
+% [TODO: Add paragraph summarizing dashboard integration effectiveness]
+% Example: "The dashboard effectively enables analysts to view IDS predictions (attack type and confidence) alongside OSINT intelligence (related CVEs, exploit links, severity ratings) in a unified interface. The separation between layers is visually maintained, allowing analysts to independently assess each source of information while benefiting from their co-located presentation."
+
+\section{Summary of Results}
+% [TODO: Add a summary paragraph after experimental results are available]
+% Example: "The experimental evaluation demonstrates that AURA's layered architecture effectively combines high-accuracy intrusion detection with independent threat intelligence. LightGBM, as the primary classifier, achieved [XX\%] accuracy with consistent cross-validation performance ($\pm$ [XX]). The OSINT module successfully provided contextual enrichment without interfering with IDS predictions. The frontend dashboard effectively unified both layers for analyst consumption."
